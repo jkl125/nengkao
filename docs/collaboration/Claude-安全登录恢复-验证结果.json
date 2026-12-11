@@ -1,0 +1,417 @@
+{
+  "time": "2026-12-07T10:56:45.900Z",
+  "scope": "安全登录恢复：真实转译执行 AppStore/StudyApi/SecureSessionStore，注入受控 Asset Store Kit、NetworkKit 与 Preferences。非真机、非 ArkUI 编译、非真实后端、非真实 Asset 服务。",
+  "pass": 78,
+  "fail": 0,
+  "result": "PASS",
+  "syntaxErrors": {
+    "StudyApi": [],
+    "SecureSessionStore": [],
+    "AppStore": []
+  },
+  "changedFiles": {
+    "harmony/entry/src/main/ets/common/AppStore.ets": "d20fe9a40a0a627e66dc25f5927dab3b9626d5500ab1eeff95b69ceb9c3d62a2",
+    "harmony/entry/src/main/ets/common/StudyApi.ets": "b190600fab93e504b567125e4cd840eb4c7e5ddb04717491df6e2ee2ec4c4a54",
+    "harmony/entry/src/main/ets/common/SecureSessionStore.ets": "802e3ffb10656749db179138ba3d1a3e11dfe7ee2f78083458f3d1a42d39cd44",
+    "harmony/entry/src/main/ets/entryability/EntryAbility.ets": "c15f1c338ddddf25b1fb6f1617c32fd07a85c6ebc9a54eacacbfae7a38d6c0a1",
+    "harmony/entry/src/main/ets/view/AccountPage.ets": "56fb3b7dbd60ecc7f1a37b089452ab5d8078becbb97b937cb20c7d1955a017c4"
+  },
+  "results": [
+    {
+      "name": "三个原生模块可被 TypeScript 转译（0 语法错误）",
+      "result": "PASS",
+      "detail": "{\"StudyApi\":[],\"SecureSessionStore\":[],\"AppStore\":[]}"
+    },
+    {
+      "name": "origin 规范化：scheme/host 小写、去默认端口与路径",
+      "result": "PASS",
+      "detail": "http://example.com"
+    },
+    {
+      "name": "origin 规范化：保留非默认端口与 IPv6",
+      "result": "PASS",
+      "detail": "http://[::1]:18080"
+    },
+    {
+      "name": "origin 规范化：拒绝内嵌凭据/非法协议/非法端口",
+      "result": "PASS",
+      "detail": "reject rules"
+    },
+    {
+      "name": "Cookie 校验只接受 nengkao_sid 且字符受限",
+      "result": "PASS",
+      "detail": "cookie rule"
+    },
+    {
+      "name": "可注入安全存储：保存后 load 可读回同一 origin/cookie",
+      "result": "PASS",
+      "detail": "{\"origin\":\"http://x:1\",\"cookie\":\"nengkao_sid=abc\"}"
+    },
+    {
+      "name": "clear 会使在途保存失效（不复活旧登录）",
+      "result": "PASS",
+      "detail": "stale"
+    },
+    {
+      "name": "clear 成功执行删除",
+      "result": "PASS",
+      "detail": "erased=1"
+    },
+    {
+      "name": "clear 后 load 为 absent",
+      "result": "PASS",
+      "detail": "absent"
+    },
+    {
+      "name": "登录成功后安全存储恰有一条会话资产",
+      "result": "PASS",
+      "detail": "records=1"
+    },
+    {
+      "name": "安全资产绑定规范化 origin 与当前 Cookie",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:18080 / nengkao_sid=u2…"
+    },
+    {
+      "name": "安全属性：解锁可访问 / 不认证 / 不跨设备同步 / 卸载不保留",
+      "result": "PASS",
+      "detail": "accessibility=2"
+    },
+    {
+      "name": "安全属性：同一别名原子覆盖（OVERWRITE）",
+      "result": "PASS",
+      "detail": "conflict=0"
+    },
+    {
+      "name": "安全存储不含密码，Preferences 不含 Cookie",
+      "result": "PASS",
+      "detail": "no plaintext credential"
+    },
+    {
+      "name": "AppStore 身份只在服务端确认后公布",
+      "result": "PASS",
+      "detail": "alice"
+    },
+    {
+      "name": "启动恢复：身份来自 auth/status 与服务端接口核验",
+      "result": "PASS",
+      "detail": "alice/restored"
+    },
+    {
+      "name": "恢复核验先使用保存的 Cookie",
+      "result": "PASS",
+      "detail": "u2"
+    },
+    {
+      "name": "服务端换发 Cookie 后安全存储随之更新",
+      "result": "PASS",
+      "detail": "nengkao_sid=u3…"
+    },
+    {
+      "name": "恢复过程未当作访客连接覆盖会话语义",
+      "result": "PASS",
+      "detail": "guestCalls=0"
+    },
+    {
+      "name": "断网恢复：不公布登录身份、不误删凭据",
+      "result": "PASS",
+      "detail": "访客/offline"
+    },
+    {
+      "name": "断网恢复：状态为连接未恢复并可重试",
+      "result": "PASS",
+      "detail": "offline"
+    },
+    {
+      "name": "网络恢复后重试可恢复登录",
+      "result": "PASS",
+      "detail": "alice"
+    },
+    {
+      "name": "确证过期：清除本机安全凭据",
+      "result": "PASS",
+      "detail": "records=0"
+    },
+    {
+      "name": "确证过期：不公布登录身份并提示重新登录",
+      "result": "PASS",
+      "detail": "expired"
+    },
+    {
+      "name": "服务端 401 与断网区分：401 清除凭据",
+      "result": "PASS",
+      "detail": "expired"
+    },
+    {
+      "name": "在线退出清安全凭据与身份",
+      "result": "PASS",
+      "detail": "cleared"
+    },
+    {
+      "name": "退出后重启不会自动登录",
+      "result": "PASS",
+      "detail": "authStatusCalls=0"
+    },
+    {
+      "name": "离线退出：服务端撤销失败明确报错",
+      "result": "PASS",
+      "detail": "服务端撤销登录未得到确认（网络不可用或服务异常）…"
+    },
+    {
+      "name": "离线退出：本机安全凭据与个人状态仍被清除",
+      "result": "PASS",
+      "detail": "cleared"
+    },
+    {
+      "name": "离线退出后重启不会自动登录回旧账号",
+      "result": "PASS",
+      "detail": "authStatusCalls=0"
+    },
+    {
+      "name": "安全存储删除失败时退出仍清除个人状态并保留退出标记",
+      "result": "PASS",
+      "detail": "mark=true"
+    },
+    {
+      "name": "删除失败后重启：不自动登录且补清残留凭据",
+      "result": "PASS",
+      "detail": "authStatusCalls=0/records=0"
+    },
+    {
+      "name": "切换地址：旧安全凭据被清除，按访客连接新地址",
+      "result": "PASS",
+      "detail": "guest/records=0"
+    },
+    {
+      "name": "切换地址后重启不会恢复旧地址登录",
+      "result": "PASS",
+      "detail": "authStatusCalls=0"
+    },
+    {
+      "name": "新地址显式登录后凭据绑定新 origin",
+      "result": "PASS",
+      "detail": "http://127.0.0.1:18081"
+    },
+    {
+      "name": "退出期间在途的 Cookie 保存不会复活登录",
+      "result": "PASS",
+      "detail": "records=0"
+    },
+    {
+      "name": "切服后旧地址迟到响应不写回安全凭据",
+      "result": "PASS",
+      "detail": "records=0"
+    },
+    {
+      "name": "恢复在途时切服：旧恢复结果不复活登录",
+      "result": "PASS",
+      "detail": "访客/records=0"
+    },
+    {
+      "name": "同源连接遇断网：返回连接未恢复而非访客",
+      "result": "PASS",
+      "detail": "offline/guest=0"
+    },
+    {
+      "name": "同源连接遇断网：保留安全凭据",
+      "result": "PASS",
+      "detail": "records=1"
+    },
+    {
+      "name": "同源连接遇 200/false：不得标为已恢复",
+      "result": "PASS",
+      "detail": "guest/访客"
+    },
+    {
+      "name": "同源连接遇 200/false：清除凭据并按访客重新连接",
+      "result": "PASS",
+      "detail": "records=0/guest=1"
+    },
+    {
+      "name": "同源重连核验 authenticated 并调用受保护接口",
+      "result": "PASS",
+      "detail": "restored/auth=1/exams=1"
+    },
+    {
+      "name": "同源重连后换发 Cookie 仍被安全保存（观察者按新代次重绑）",
+      "result": "PASS",
+      "detail": "nengkao_sid=u3…"
+    },
+    {
+      "name": "旧恢复迟到的 false 不清除刚登录的新凭据",
+      "result": "PASS",
+      "detail": "bob/records=1"
+    },
+    {
+      "name": "旧恢复迟到的 false 不改写新会话状态",
+      "result": "PASS",
+      "detail": "restored"
+    },
+    {
+      "name": "退出期间的新登录不被旧退出的网络结果改回访客",
+      "result": "PASS",
+      "detail": "bob/guest"
+    },
+    {
+      "name": "旧退出只撤销旧账号会话且保留新账号安全凭据",
+      "result": "PASS",
+      "detail": "records=1"
+    },
+    {
+      "name": "sessionStill：当前会话仍匹配",
+      "result": "PASS",
+      "detail": "current"
+    },
+    {
+      "name": "sessionStill：换服后旧请求不再匹配",
+      "result": "PASS",
+      "detail": "stale"
+    },
+    {
+      "name": "安全存储不可用时登录仅本次会话有效并明确提示",
+      "result": "PASS",
+      "detail": "unavailable"
+    },
+    {
+      "name": "安全存储不可用时不写 Preferences 明文",
+      "result": "PASS",
+      "detail": "records=0"
+    },
+    {
+      "name": "安全存储不可用时的登录在重启后不再出现",
+      "result": "PASS",
+      "detail": "authStatusCalls=0"
+    },
+    {
+      "name": "并行恢复复用同一任务",
+      "result": "PASS",
+      "detail": "same promise=true"
+    },
+    {
+      "name": "并行恢复只向服务端核验一次",
+      "result": "PASS",
+      "detail": "authStatusCalls=1"
+    },
+    {
+      "name": "EntryAbility 启动加载地址后尝试恢复",
+      "result": "PASS",
+      "detail": "entry wiring"
+    },
+    {
+      "name": "AccountPage 使用 AppStore.connect 与恢复重试入口",
+      "result": "PASS",
+      "detail": "account wiring"
+    },
+    {
+      "name": "AccountPage 登录后等待安全保存完成",
+      "result": "PASS",
+      "detail": "await markLoggedIn"
+    },
+    {
+      "name": "AccountPage.doAuth 有 api/epoch 返回守卫与 authenticated 校验",
+      "result": "PASS",
+      "detail": "doAuth guard"
+    },
+    {
+      "name": "logout 进入时同步捕获旧 API/代次并立即摘除旧会话",
+      "result": "PASS",
+      "detail": "logout capture"
+    },
+    {
+      "name": "markLoggedIn 持久化返回后核对捕获代次",
+      "result": "PASS",
+      "detail": "markLoggedIn guard"
+    },
+    {
+      "name": "切服/过期清理在 clear 前后都校验代次",
+      "result": "PASS",
+      "detail": "markRevokedAndClear"
+    },
+    {
+      "name": "恢复遇到 false/401 时 clear 前后都校验代次",
+      "result": "PASS",
+      "detail": "doRestore guards"
+    },
+    {
+      "name": "连接候选会话 false/401 时 clear 前后都校验代次",
+      "result": "PASS",
+      "detail": "connect guards"
+    },
+    {
+      "name": "StudyApi 区分 auth/network 错误并暴露 Cookie 观察者",
+      "result": "PASS",
+      "detail": "api wiring"
+    },
+    {
+      "name": "AppStore 使用安全存储与 origin 绑定",
+      "result": "PASS",
+      "detail": "app wiring"
+    },
+    {
+      "name": "AppStore 不使用 PersistentStorage 保存登录态",
+      "result": "PASS",
+      "detail": "no PersistentStorage"
+    },
+    {
+      "name": "Preferences 只写服务地址与退出标记",
+      "result": "PASS",
+      "detail": "putSync('server', server) putSync('sessionRevoked', revoked)"
+    },
+    {
+      "name": "安全模块使用系统关键资产属性且不启用卸载保留",
+      "result": "PASS",
+      "detail": "asset attributes"
+    },
+    {
+      "name": "安全模块不依赖 Preferences/明文存储",
+      "result": "PASS",
+      "detail": "no plaintext store"
+    },
+    {
+      "name": "修改文件无敏感日志输出",
+      "result": "PASS",
+      "detail": "no console"
+    },
+    {
+      "name": "模块权限未新增生物识别/持久化权限",
+      "result": "PASS",
+      "detail": "permissions"
+    },
+    {
+      "name": "未改动其他执行方文件：harmony/entry/src/main/ets/view/HomeTabs.ets",
+      "result": "PASS",
+      "detail": "unchanged"
+    },
+    {
+      "name": "未改动其他执行方文件：src/components/OceanCompanion.vue",
+      "result": "PASS",
+      "detail": "unchanged"
+    },
+    {
+      "name": "未改动其他执行方文件：src/components/StudyCompanion.vue",
+      "result": "PASS",
+      "detail": "unchanged"
+    },
+    {
+      "name": "未改动其他执行方文件：src/App.vue",
+      "result": "PASS",
+      "detail": "unchanged"
+    },
+    {
+      "name": "未改动其他执行方文件：Dockerfile",
+      "result": "PASS",
+      "detail": "unchanged"
+    },
+    {
+      "name": "协调者整合：海洋伙伴随应用前后台清理交互",
+      "result": "PASS",
+      "detail": "foreground wiring; device regression separately recorded"
+    }
+  ],
+  "externallyChangedByOthers": {
+    "harmony/entry/src/main/ets/view/MockPage.ets": "d95094b7f1487c7ed313ad64eb16cd01db6b3edb2b6e88eb1f704147c0f2d36d",
+    "harmony/entry/src/main/ets/view/OceanCompanion.ets": "78634ca2017bc9526125c58fc5e5eea245c91c9929b63d58619bf1eb3f0c8dbf",
+    "backend/app/main.py": "33177faedea124fbaa1471520cda9a0534003c5e1c71f079eee25b9e4821f783",
+    "docs/当前交付索引.md": "12a324aba04f4ae0179c9470964fc2a426881591be3fdf0061f0440c1b455416"
+  }
+}

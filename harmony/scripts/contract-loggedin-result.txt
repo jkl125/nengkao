@@ -1,0 +1,96 @@
+[PASS] 登录或注册探针账号 :: login=401 register=200 user=contract_probe
+[PASS] GET /api/auth/status 已认证 :: HTTP 200 authenticated=true
+[PASS] GET /api/exams（登录态） :: HTTP 200 exams=5 current=null
+[PASS] POST /api/exams/{eid}/select :: HTTP 200
+[PASS] 选择后 current_exam_id 生效 :: current=b630f500bc054fb1840da0910c707c3f expected=b630f500bc054fb1840da0910c707c3f
+[PASS] GET /api/exams/{eid}/plan（同一考试） :: HTTP 200
+[PASS] GET /api/courses（登录态） :: HTTP 200 courses=6
+[PASS] GET /api/courses/{id} 真实节点/边 :: HTTP 200 course="演示·高等数学" nodes=48 edges=42
+[PASS] GET /api/materials（登录态） :: HTTP 200 materials=0
+[PASS] GET /api/learning/records?days=7 :: HTTP 200 days=7
+[PASS] GET /api/notes :: HTTP 200 notes=0
+[PASS] GET /api/companion :: HTTP 200
+[PASS] PUT/GET /api/companion 同账号持久 :: put=200 get=200 nickname=契约探针小考
+[INFO] GET /api/learning/end-summary :: HTTP 409（无进行中窗口，预期可操作分支）
+
+=== JSON ===
+{
+  "base": "http://127.0.0.1:18080",
+  "user": "contract_probe",
+  "time": "2026-12-06T02:48:41.563Z",
+  "pass": 13,
+  "fail": 0,
+  "info": 1,
+  "results": [
+    {
+      "name": "登录或注册探针账号",
+      "result": "PASS",
+      "detail": "login=401 register=200 user=contract_probe"
+    },
+    {
+      "name": "GET /api/auth/status 已认证",
+      "result": "PASS",
+      "detail": "HTTP 200 authenticated=true"
+    },
+    {
+      "name": "GET /api/exams（登录态）",
+      "result": "PASS",
+      "detail": "HTTP 200 exams=5 current=null"
+    },
+    {
+      "name": "POST /api/exams/{eid}/select",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "选择后 current_exam_id 生效",
+      "result": "PASS",
+      "detail": "current=b630f500bc054fb1840da0910c707c3f expected=b630f500bc054fb1840da0910c707c3f"
+    },
+    {
+      "name": "GET /api/exams/{eid}/plan（同一考试）",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /api/courses（登录态）",
+      "result": "PASS",
+      "detail": "HTTP 200 courses=6"
+    },
+    {
+      "name": "GET /api/courses/{id} 真实节点/边",
+      "result": "PASS",
+      "detail": "HTTP 200 course=\"演示·高等数学\" nodes=48 edges=42"
+    },
+    {
+      "name": "GET /api/materials（登录态）",
+      "result": "PASS",
+      "detail": "HTTP 200 materials=0"
+    },
+    {
+      "name": "GET /api/learning/records?days=7",
+      "result": "PASS",
+      "detail": "HTTP 200 days=7"
+    },
+    {
+      "name": "GET /api/notes",
+      "result": "PASS",
+      "detail": "HTTP 200 notes=0"
+    },
+    {
+      "name": "GET /api/companion",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "PUT/GET /api/companion 同账号持久",
+      "result": "PASS",
+      "detail": "put=200 get=200 nickname=契约探针小考"
+    },
+    {
+      "name": "GET /api/learning/end-summary",
+      "result": "INFO",
+      "detail": "HTTP 409（无进行中窗口，预期可操作分支）"
+    }
+  ]
+}

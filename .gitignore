@@ -1,0 +1,50 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env*
+backend/storage/
+!backend/.env.example
+deploy/.env
+deploy/.env*
+!deploy/.env.example
+deploy/certs/*
+!deploy/certs/.gitkeep
+!deploy/certs/.gitignore
+__pycache__/
+*.pyc
+*.db
+.playwright-mcp/
+.auto-deploy/
+.tmp_*
+.arts/
+.security/
+_cj*.txt
+
+# Exclude database files and migration backups
+*.db*
+
+# Native application build and signing artifacts
+harmony/.hvigor/
+harmony/**/build/
+harmony/oh_modules/
+harmony/local.properties
+harmony/signing/
+harmony/*.p12
+harmony/*.p7b
+# ===== 开源前补充忽略 =====
+.codeartsdoer/
+.tfplugin-cache/
+.pytest_cache/
+.tmp/
+*.log
+docs/demo/
+docs/screenshots/
+docs/local-backups/
+docs/参赛作品信息收集表*.docx
+backend/storage/
+backend/.env copy.example
+docs/_workinfo_revision_preview.pdf
+.idea/

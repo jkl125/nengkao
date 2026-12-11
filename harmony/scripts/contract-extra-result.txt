@@ -1,0 +1,71 @@
+[PASS] 演示账号登录 :: HTTP 200
+[PASS] 选择当前考试 :: exam=6fd3ddb103f24dc8857bd412f94bb60d
+[PASS] 个人材料纳入当前考试并出现在考试地图 :: enroll=200 inMap=true
+[PASS] 个人材料移出当前考试 :: unenroll=200
+[PASS] 存在可读知识点用于笔记契约 :: material=085c0b58c9f0489db740939311e3cec0 node=325b49116a294e6ba9b8be1cc0aa8a3f page=2
+[PASS] 新建笔记返回稳定 id :: id=0285de7088dd4561860e39a41a969df4
+[PASS] PUT 原位更新同一 id 成功 :: PUT=200
+[PASS] 原位更新保留创建时间/页码/来源 :: created/page/ref
+[PASS] 原位更新生效（正文已变） :: body
+[PASS] 原位更新不新增记录（无重复/半编辑） :: before=0 after=1
+
+=== JSON ===
+{
+  "base": "http://127.0.0.1:18080",
+  "time": "2026-12-06T03:02:49.597Z",
+  "pass": 10,
+  "fail": 0,
+  "info": 0,
+  "results": [
+    {
+      "name": "演示账号登录",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "选择当前考试",
+      "pass": true,
+      "detail": "exam=6fd3ddb103f24dc8857bd412f94bb60d"
+    },
+    {
+      "name": "个人材料纳入当前考试并出现在考试地图",
+      "pass": true,
+      "detail": "enroll=200 inMap=true"
+    },
+    {
+      "name": "个人材料移出当前考试",
+      "pass": true,
+      "detail": "unenroll=200"
+    },
+    {
+      "name": "存在可读知识点用于笔记契约",
+      "pass": true,
+      "detail": "material=085c0b58c9f0489db740939311e3cec0 node=325b49116a294e6ba9b8be1cc0aa8a3f page=2"
+    },
+    {
+      "name": "新建笔记返回稳定 id",
+      "pass": true,
+      "detail": "id=0285de7088dd4561860e39a41a969df4"
+    },
+    {
+      "name": "PUT 原位更新同一 id 成功",
+      "pass": true,
+      "detail": "PUT=200"
+    },
+    {
+      "name": "原位更新保留创建时间/页码/来源",
+      "pass": true,
+      "detail": "created/page/ref"
+    },
+    {
+      "name": "原位更新生效（正文已变）",
+      "pass": true,
+      "detail": "body"
+    },
+    {
+      "name": "原位更新不新增记录（无重复/半编辑）",
+      "pass": true,
+      "detail": "before=0 after=1"
+    }
+  ]
+}

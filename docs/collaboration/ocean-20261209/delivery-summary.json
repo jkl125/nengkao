@@ -1,0 +1,35 @@
+{
+  "web": {
+    "passed": 85,
+    "failed": 0
+  },
+  "backend_pytest": 59,
+  "native_core": {
+    "passed": 15,
+    "hap": {
+      "bytes": 3894213,
+      "sha256": "9b769e550d2eb75138e09b64f3e52ed64dda60a9fd0948b940b6b59a2a9f19af"
+    }
+  },
+  "native_feed": {
+    "passed": 10,
+    "hap": {
+      "bytes": 3889156,
+      "sha256": "eb4edf3cc22b5cc9e671b5c0f200610ead5afeb6a15d5391651aa2fbf075222d"
+    },
+    "ocean_source_unchanged": true
+  },
+  "native_prefs": {
+    "passed": 8,
+    "failed": 0
+  },
+  "native_panel": {
+    "passed": 8,
+    "failed": 0
+  },
+  "installed_final_hap": {
+    "bytes": 3908765,
+    "sha256": "df27ca626d6b5de531ee6d398ebc5ea3368c3684b6e7ca884a84a48ec8ff3ce3"
+  },
+  "cloud_deployed": false
+}

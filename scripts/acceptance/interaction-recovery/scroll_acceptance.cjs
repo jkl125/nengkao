@@ -1,0 +1,33 @@
+const root=process.cwd();const {chromium,request}=require(root+'/node_modules/playwright-core');
+const fs=require('fs'),path=require('path');const checks=[];let api,browser,original;
+const check=(name,pass,detail)=>{checks.push({name,pass:!!pass,...(detail?{detail}:{})});console.log(name+': '+pass)};
+(async()=>{
+ api=await request.newContext({baseURL:'http://127.0.0.1:18080'});const cred=JSON.parse(fs.readFileSync(root+'/.tmp_demo_credentials.json','utf8'));
+ if(!(await api.post('/api/auth/login',{data:{...cred,migrate_guest:false}})).ok())throw Error('Local demo login failed');
+ original=await(await api.get('/api/companion')).json();await api.put('/api/companion',{data:{...original,quiet:false,hidden:false,prefs:{...original.prefs,motion:'off'}}});
+ browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});const state=await api.storageState();
+ const mc=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1,storageState:state});const p=await mc.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.goto('http://127.0.0.1:18080/#/companion',{waitUntil:'networkidle'});await p.evaluate(()=>scrollTo(0,90));await p.waitForTimeout(150);
+ const cdp=await mc.newCDPSession(p);const f=await p.locator('.ocean-fish').boundingBox();let before=await p.evaluate(()=>scrollY);
+ async function finger(x,y,dx,dy){await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});for(let i=1;i<=12;i++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*i/12,y:y+dy*i/12}]});await p.waitForTimeout(20)}await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForTimeout(120)}
+ await finger(f.x+f.width/2,f.y+f.height/2,35,-130);let after=await p.evaluate(()=>scrollY),moved=await p.locator('.ocean-fish').boundingBox();
+ check('Actual mobile touch drag moves fish while preserving page offset',Math.abs(before-after)<=1&&Math.abs(moved.y-f.y)>20,{before,after});
+ check('Touch release leaves no held state',await p.locator('.ocean-fish.held').count()===0);
+ await finger(380,700,0,-230);check('Ordinary mobile page swipe works after releasing fish',(await p.evaluate(()=>scrollY))>after+40);
+ await p.screenshot({path:path.join(root,'docs/screenshots/drag-scroll','scroll-mobile.png')});
+ await mc.clearCookies();await p.goto('http://127.0.0.1:18080/#/account',{waitUntil:'networkidle'});await p.getByRole('button',{name:'和小考互动',exact:true}).click();await p.locator('.companion-character').waitFor({state:'visible'});await p.evaluate(()=>scrollTo(0,80));const gf=await p.locator('.companion-character').boundingBox();const gOffset=await p.evaluate(()=>scrollY);await finger(gf.x+gf.width/2,gf.y+gf.height/2,-90,-110);check('Guest without active exam: app-wide touch drag preserves page offset',Math.abs((await p.evaluate(()=>scrollY))-gOffset)<=1);await finger(380,650,0,-180);check('App-wide fish release restores mobile page scrolling',(await p.evaluate(()=>scrollY))>gOffset+30);await mc.close();
+ const dc=await browser.newContext({viewport:{width:1366,height:650},storageState:state});const d=await dc.newPage();d.on('pageerror',e=>errors.push(e.message));await d.goto('http://127.0.0.1:18080/#/companion',{waitUntil:'networkidle'});
+ const sprite=d.locator('.ocean-fish');const box=await sprite.boundingBox();await d.mouse.move(box.x+box.width/2,box.y+box.height/2);await d.mouse.down();before=await d.evaluate(()=>scrollY);await d.mouse.wheel(0,220);await d.waitForTimeout(180);after=await d.evaluate(()=>scrollY);
+ check('Mouse wheel cannot scroll the page while fish is held',Math.abs(before-after)<=1,{before,after});await d.mouse.up();await d.mouse.wheel(0,180);await d.waitForTimeout(180);check('Mouse wheel resumes after release',(await d.evaluate(()=>scrollY))>after+30);
+ // Injected interruption tests are explicit; they are not claims of OS-level lifecycle testing.
+ await d.evaluate(()=>scrollTo(0,0));await d.waitForTimeout(80);const b=await sprite.boundingBox();await d.mouse.move(b.x+b.width/2,b.y+b.height/2);await d.mouse.down();await sprite.dispatchEvent('pointercancel',{pointerId:1});await d.mouse.up();await d.mouse.wheel(0,160);await d.waitForTimeout(180);
+ check('Pointer cancel releases the scroll guard',(await d.evaluate(()=>scrollY))>20);
+ await d.evaluate(()=>scrollTo(0,0));await d.waitForTimeout(80);const b2=await sprite.boundingBox();await d.mouse.move(b2.x+b2.width/2,b2.y+b2.height/2);await d.mouse.down();await d.evaluate(()=>window.dispatchEvent(new Event('blur')));await d.mouse.up();await d.mouse.wheel(0,160);await d.waitForTimeout(180);check('Injected window blur releases the scroll guard',(await d.evaluate(()=>scrollY))>20);
+ await d.evaluate(()=>scrollTo(0,0));await d.waitForTimeout(80);const b3=await sprite.boundingBox();await d.mouse.move(b3.x+b3.width/2,b3.y+b3.height/2);await d.mouse.down();await d.evaluate(()=>{location.hash='/today'});await d.getByRole('heading',{name:'今天，先学一点。'}).waitFor();await d.mouse.up();await d.mouse.move(700,500);await d.mouse.wheel(0,180);await d.waitForTimeout(180);check('Leaving the ocean cannot leave the next page scroll-locked',(await d.evaluate(()=>scrollY))>20);
+ await d.goto('http://127.0.0.1:18080/#/account',{waitUntil:'networkidle'});const globalPet=d.locator('.companion-character');const gp=await globalPet.boundingBox();await d.mouse.move(gp.x+gp.width/2,gp.y+gp.height/2);await d.mouse.down();const globalBefore=await d.evaluate(()=>scrollY);await d.mouse.wheel(0,180);await d.waitForTimeout(160);check('App-wide pet hold also blocks accidental mouse-wheel scroll',Math.abs((await d.evaluate(()=>scrollY))-globalBefore)<=1);await d.mouse.up();await d.mouse.wheel(0,180);await d.waitForTimeout(160);check('App-wide pet release restores desktop wheel scrolling',(await d.evaluate(()=>scrollY))>globalBefore+30);
+ check('No runtime page exceptions',errors.length===0);await dc.close();
+})().catch(e=>{check('Scroll workflow completes',false,e.message);process.exitCode=1}).finally(async()=>{
+ if(api&&original)await api.put('/api/companion',{data:original});if(browser)await browser.close();if(api)await api.dispose();
+ const result={scope:'Real Chrome CDP mobile touch and real mouse/wheel; pointercancel and blur explicitly injected; original preferences restored; no AI calls',checks,passed:checks.filter(c=>c.pass).length,failed:checks.filter(c=>!c.pass).length};fs.writeFileSync(path.join(root,'docs/screenshots/drag-scroll','scroll-results.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({passed:result.passed,failed:result.failed}));if(result.failed)process.exitCode=1;
+});
+

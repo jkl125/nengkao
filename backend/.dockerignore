@@ -1,0 +1,15 @@
+.env
+.env*
+*.db
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+scripts/
+node_modules/
+.venv/
+venv/
+storage/
+*.md
+# Exclude database files and migration backups
+*.db*

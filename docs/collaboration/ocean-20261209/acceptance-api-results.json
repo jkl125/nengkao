@@ -1,0 +1,143 @@
+{
+  "contract": "docs/collaboration/ocean-20261209/implementation-contract.md",
+  "base_url": "http://127.0.0.1:18080",
+  "environment": "local docker backend, readiness login",
+  "checks": [
+    {
+      "name": "真实登录",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /api/exams",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /api/companion/knowledge 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "knowledge 响应含 exam_id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "knowledge 响应含 items",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "knowledge 响应含 fed_today_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "knowledge 响应含 note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "知识清单只含已验证引文",
+      "ok": true,
+      "detail": "items=0"
+    },
+    {
+      "name": "知识清单不越考试范围",
+      "ok": true,
+      "detail": "scope=[]"
+    },
+    {
+      "name": "知识清单字段齐全",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "投喂幂等",
+      "ok": null,
+      "detail": "SKIP: 当前考试没有合格知识点（contract 允许 items=[] 并给出 note）"
+    },
+    {
+      "name": "空清单带解释 note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /api/companion 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "prefs.placement 缺省/合法",
+      "ok": true,
+      "detail": "placement=global"
+    },
+    {
+      "name": "companion 保留旧字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "feed 不混入 milestones",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "PUT prefs.placement=ocean",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "prefs 部分合并不丢 motion",
+      "ok": true,
+      "detail": "motion=standard 原值=standard"
+    },
+    {
+      "name": "placement 生效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "非法 placement 422",
+      "ok": true,
+      "detail": "status=422"
+    },
+    {
+      "name": "恢复原 placement",
+      "ok": true,
+      "detail": "placement=global"
+    },
+    {
+      "name": "未知考试 404",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "未知节点 404",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "投喂未改动掌握度/节点状态",
+      "ok": true,
+      "detail": "比较 48 个节点"
+    }
+  ],
+  "test_data": {
+    "exam_id": "ed1b96a4c3854e6f884f29ce93d68668",
+    "scope_titles": []
+  },
+  "notes": [
+    "本次投喂只写伴侣事件；如当天已投喂过，首次 created=False 属幂等命中，不代表失败。",
+    "验收会在本地库留下一条伴侣 feed 事件与临时 prefs 读写（已恢复原值），未新增考试/资料。"
+  ],
+  "logged_in": true,
+  "summary": {
+    "total": 24,
+    "passed": 23,
+    "failed": 0,
+    "skipped": 1,
+    "exit_code": 0
+  }
+}

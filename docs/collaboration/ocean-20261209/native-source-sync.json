@@ -1,0 +1,55 @@
+{
+  "scope": "Changed/new ArkTS source only; no signing, credentials, SDK or build config copied.",
+  "files": [
+    {
+      "path": "harmony/entry/src/main/ets/common/StudyApi.ets",
+      "sha256": "47a3df317acf70332f13a8df13d886b69d417869ddc94778cb87469c985753b7",
+      "new": false
+    },
+    {
+      "path": "harmony/entry/src/main/ets/pages/Index.ets",
+      "sha256": "e7ace688fd4d9de9e26991a9bf8fb618cbe7ff8c58b825a49c084215f6ea1e68",
+      "new": false
+    },
+    {
+      "path": "harmony/entry/src/main/ets/view/AbstractWaveSea.ets",
+      "sha256": "1f6ee56c557e30c3009c2aae7d5eb9d27b395eacbbfcac2fec45b021e1ff35b2",
+      "new": true
+    },
+    {
+      "path": "harmony/entry/src/main/ets/view/CompanionPage.ets",
+      "sha256": "c11efa0b3af7d4bcb71104d9f456b9dc4f3e4a34d7d11b0f438c689ef88c706b",
+      "new": false
+    },
+    {
+      "path": "harmony/entry/src/main/ets/view/CompanionPrefsStore.ets",
+      "sha256": "412ca35b6fa62e69fc917420c7d4dd64be4682fb08d8c360e36ae11c11d30b0b",
+      "new": true
+    },
+    {
+      "path": "harmony/entry/src/main/ets/view/FocusPage.ets",
+      "sha256": "4a5569f6c3aba14b058083f5ca106551767f4a2850a1185e24b18d45eea3fa3e",
+      "new": false
+    },
+    {
+      "path": "harmony/entry/src/main/ets/view/GlobalCompanionLayer.ets",
+      "sha256": "59278fd0f3e6406bb6a63b41267c4a4d12410b30976c88cccce69c57a4bcf031",
+      "new": true
+    },
+    {
+      "path": "harmony/entry/src/main/ets/view/HomeTabs.ets",
+      "sha256": "e0ccb08a2d0acad040f09f956ab9dc8fe0ebbd2c1b2636ae29653e15f598626e",
+      "new": false
+    },
+    {
+      "path": "harmony/entry/src/main/ets/view/KnowledgeFeedPanel.ets",
+      "sha256": "658c2f1d378164311f98c78556a3306a17b49908c70c4d690e0c3ed5d87e9f28",
+      "new": true
+    },
+    {
+      "path": "harmony/entry/src/main/ets/view/OceanCompanion.ets",
+      "sha256": "78f7595a9770707b07d2ffc17ed95b11eb06fc44e6445716dc8893a4ed2dc4bd",
+      "new": false
+    }
+  ]
+}

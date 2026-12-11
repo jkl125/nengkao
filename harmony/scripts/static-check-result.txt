@@ -1,0 +1,165 @@
+[PASS] NavDestination() 数量 >= 7 :: count=7
+[PASS] Index 未知路由空状态 :: NotReady branch
+[PASS] Index 传 MockParam 给 MockPage :: mock param passthrough
+[PASS] MapPage 绑定 onShown :: onShown
+[PASS] StudyPointPage 绑定 onShown :: onShown
+[PASS] MockPage 绑定 onShown/onHidden :: onShown/onHidden
+[PASS] AppStore.logout 不吞错并清实例 :: revoke failure clears api + throws
+[PASS] AppStore 认证代次 authGen :: authGen
+[PASS] AppStore 连接失败清理 failConnect :: failConnect
+[PASS] TodayPage 调用 selectExam :: select exam
+[PASS] TodayPage 无考试清 minutes/budget :: clear budget
+[PASS] StudyPointPage Tab 常驻(Visibility.None) :: kept mounted
+[PASS] StudyPointPage 作答回调刷新状态 :: onAnswered
+[PASS] SourceTab 释放 PixelMap + disposed :: release
+[PASS] PracticeTab 质量字段可用 :: quality + fav
+[PASS] AssistantTab 引用收藏用 citation.page_no :: citation page
+[PASS] CompanionView 触摸/投喂/休息/安静/收起 :: interactions
+[PASS] CompanionView 使用 tone/motion :: tone/motion
+[PASS] CompanionPage 保存后 bumpCompanion :: bump
+[PASS] MockPage onShown 服务端校准 :: resync
+[PASS] MockPage 到期单次提交标志 :: submit once
+[PASS] MockPage 模拟安静 setSimQuiet :: sim quiet
+[PASS] 无 HTTP PATCH :: no PATCH
+[PASS] 无 WebView :: no WebView
+[PASS] 无 MaaS Key/密钥常量 :: no key
+[PASS] 共享只读不调用 /activate :: no owner activate
+
+=== JSON ===
+{
+  "time": "2026-12-06T02:48:34.528Z",
+  "pass": 26,
+  "fail": 0,
+  "results": [
+    {
+      "name": "NavDestination() 数量 >= 7",
+      "result": "PASS",
+      "detail": "count=7"
+    },
+    {
+      "name": "Index 未知路由空状态",
+      "result": "PASS",
+      "detail": "NotReady branch"
+    },
+    {
+      "name": "Index 传 MockParam 给 MockPage",
+      "result": "PASS",
+      "detail": "mock param passthrough"
+    },
+    {
+      "name": "MapPage 绑定 onShown",
+      "result": "PASS",
+      "detail": "onShown"
+    },
+    {
+      "name": "StudyPointPage 绑定 onShown",
+      "result": "PASS",
+      "detail": "onShown"
+    },
+    {
+      "name": "MockPage 绑定 onShown/onHidden",
+      "result": "PASS",
+      "detail": "onShown/onHidden"
+    },
+    {
+      "name": "AppStore.logout 不吞错并清实例",
+      "result": "PASS",
+      "detail": "revoke failure clears api + throws"
+    },
+    {
+      "name": "AppStore 认证代次 authGen",
+      "result": "PASS",
+      "detail": "authGen"
+    },
+    {
+      "name": "AppStore 连接失败清理 failConnect",
+      "result": "PASS",
+      "detail": "failConnect"
+    },
+    {
+      "name": "TodayPage 调用 selectExam",
+      "result": "PASS",
+      "detail": "select exam"
+    },
+    {
+      "name": "TodayPage 无考试清 minutes/budget",
+      "result": "PASS",
+      "detail": "clear budget"
+    },
+    {
+      "name": "StudyPointPage Tab 常驻(Visibility.None)",
+      "result": "PASS",
+      "detail": "kept mounted"
+    },
+    {
+      "name": "StudyPointPage 作答回调刷新状态",
+      "result": "PASS",
+      "detail": "onAnswered"
+    },
+    {
+      "name": "SourceTab 释放 PixelMap + disposed",
+      "result": "PASS",
+      "detail": "release"
+    },
+    {
+      "name": "PracticeTab 质量字段可用",
+      "result": "PASS",
+      "detail": "quality + fav"
+    },
+    {
+      "name": "AssistantTab 引用收藏用 citation.page_no",
+      "result": "PASS",
+      "detail": "citation page"
+    },
+    {
+      "name": "CompanionView 触摸/投喂/休息/安静/收起",
+      "result": "PASS",
+      "detail": "interactions"
+    },
+    {
+      "name": "CompanionView 使用 tone/motion",
+      "result": "PASS",
+      "detail": "tone/motion"
+    },
+    {
+      "name": "CompanionPage 保存后 bumpCompanion",
+      "result": "PASS",
+      "detail": "bump"
+    },
+    {
+      "name": "MockPage onShown 服务端校准",
+      "result": "PASS",
+      "detail": "resync"
+    },
+    {
+      "name": "MockPage 到期单次提交标志",
+      "result": "PASS",
+      "detail": "submit once"
+    },
+    {
+      "name": "MockPage 模拟安静 setSimQuiet",
+      "result": "PASS",
+      "detail": "sim quiet"
+    },
+    {
+      "name": "无 HTTP PATCH",
+      "result": "PASS",
+      "detail": "no PATCH"
+    },
+    {
+      "name": "无 WebView",
+      "result": "PASS",
+      "detail": "no WebView"
+    },
+    {
+      "name": "无 MaaS Key/密钥常量",
+      "result": "PASS",
+      "detail": "no key"
+    },
+    {
+      "name": "共享只读不调用 /activate",
+      "result": "PASS",
+      "detail": "no owner activate"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+# 上云前 PostgreSQL/容器验证日志（2026-12-04）
+
+说明：本日志不包含数据库密码、MaaS Key 或完整 DATABASE_URL。
+
+## 1. Docker 环境
+
+- Docker CLI 实际路径：
+  `C:\Users\jkl\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe`
+- Client/Server：Docker Engine 29.10.1；Docker Desktop 4.101.0；Linux x86_64
+- Compose：v5.8.1
+- 初始 PATH 找不到 Docker；使用绝对路径。
+- 首次构建：
+  - 失败：`docker-credential-desktop` 不在 PATH
+  - 将 `DockerDesktop\resources\bin` 加入 PATH 后通过。
+- Docker Hub：
+  - `registry-1.docker.io` / `auth.docker.io` 连接超时
+  - 使用可访问的镜像源拉取 base images，并重命名标准标签：
+    - `python:3.12-slim`
+    - `node:20-alpine`
+    - `nginx:1.27-alpine`
+    - `postgres:16-alpine`
+  - 这是本机镜像源绕行，正式部署需固定可靠 registry/mirror。
+
+## 2. Compose
+
+项目名：`nengkao-pgtest`
+显式文件：`docker-compose.yml` + `docker-compose.local.yml`
+未使用 HTTPS override。
+
+- `docker compose config --quiet` → 通过
+- services：db、backend、frontend
+- 前端 host 端口：18080
+- 独立 PostgreSQL 卷：`nengkao-pgtest_pgdata`
+- 临时凭据由脚本生成到被忽略的 `.tmp_pgtest.env`，未输出。
+
+启动结果：
+- db healthy（postgres:16-alpine）
+- backend healthy
+- frontend healthy
+
+## 3. 容器与依赖
+
+- `nginx -t` → syntax is ok
+- `GET /` → 200
+- `GET /healthz` → 200
+- `GET /api/health` → `{"ok":true}`
+- 后端镜像内导入：
+  - pymupdf 2.2
+  - fontTools 4.69.1
+  - psycopg 3.2.13
+- 空 PostgreSQL：
+  - entrypoint 执行 `alembic upgrade head`
+  - `alembic current` → `0004 (head)`
+- 本地 PyMuPDF 1.28.2 与镜像 2.2 均可用；`requirements.txt` 已锁定 `pymupdf==2.2`、`fonttools==4.69.1`、`psycopg[binary]==3.2.13`，后端镜像已按锁定版本重建并验证。
+
+## 4. Nginx + PostgreSQL 完整 API 验收
+
+脚本：`run_pg_container_acceptance.py`
+基址：`http://127.0.0.1:18080`（经 Nginx）
+结果：**22 passed, 0 failed**
+
+- HttpOnly Cookie 会话
+- 个人考试创建（2027-06-30、45 分钟/天）
+- 公式表 PDF 真实 MaaS 上传 21.3 秒
+- 10 个考点、9 条关系
+- 材料 personal
+- 出题、答错/答对判分
+- 错题 open=0 / resolved≥1
+- 学习助手与第 1 页引用
+- 材料共享提交+确认
+- 第二访客：共享节点一致、状态 untested、错题 0、看不到个人考试
+- 考试范围更新
+
+## 5. 重启持久化
+
+命令：`docker compose ... restart db backend frontend`
+脚本：`run_pg_persistence_check.py`
+结果：**12 passed, 0 failed**
+
+保留：个人考试/范围、材料/考点、mastering 状态、共享 confirmed、错题 resolved、助手历史、课程共享、第二访客隔离。
+
+## 6. 独立 PostgreSQL 旧版本升级
+
+独立库：`nengkao_legacy_pgtest`（主测试库未动）
+
+- `alembic upgrade 0003`
+- 插入 1 条 `demo_sessions`
+- `alembic upgrade head`
+- 结果：`0003 → 0004`，旧 session 保留 1 条
+- 验证完成后删除该独立库。
+
+## 7. 本机 SQLite
+
+- `backend/nengkao_dev.db`：Alembic `0004`
+- materials 45、node_attempts 43
+- 原有 SQLite 数据未被容器测试修改。
+
+## 8. 未验证/限制
+
+- HTTPS：`deploy/certs` 无证书，override 未启动。
+- 公网、Terraform、云资源：未执行。
+- PostgreSQL 生产 SSL/备份/高可用：未验证。
+- Docker Hub 在本机直连失败；镜像源为本地绕行方案。
+- 测试容器仍使用临时本地库和临时凭据；不会影响 SQLite。
+## 9. 追加复核（2026-12-05，模拟考试 0007）
+
+- 新增 Alembic 0007（simulation_papers / simulation_items）；SQLite 与 PostgreSQL 测试库均 incremental 升级到 `0007 (head)`，历史数据保留。
+- 后端测试：`27 passed`。
+- 前端构建：`npm run build` 通过。
+- 真实 PostgreSQL 模拟考试接口：`20 passed, 0 failed`（run_pg_simulation_check.py）。
+- 真实 PostgreSQL 重启持久化（模拟卷）：`5 passed`。
+- 真实浏览器模拟考试验收：`24 passed, 0 failed`（run_simulation_acceptance.mjs）。
+- 回归：账号浏览器 27/27；账号重启持久化 10/10；PG 基线 22/22。
+
+
+## 10. 追加复核（2026-12-05，模拟考试准备流程 0008）
+
+- 新增 Alembic 0008（simulation_papers.target_count / started_at）；SQLite 与 PostgreSQL 测试库均增量升级到 0008 (head)，历史数据保留。
+- 后端测试：28 passed。
+- 前端构建：npm run build 通过。
+- 真实浏览器准备流程验收：44/44（含真实等待约 5 分钟到期自动交卷、未答统计、刷新/回到前台倒计时校准、并发补题去重、权限隔离）。
+- 真实 PostgreSQL 模拟考试关键流程：33/33；重启后端容器后模拟卷持久化：5/5。
+- 回归：账号浏览器 27/27；PG 基线 22/22；PG 重启持久化 12/12。
+
+
+## 11. 追加复核（2026-12-05，PDF 原页预览与掌握度证据 0009）
+
+- 新增 Alembic 0009（materials.source_key/source_size/source_saved_at）；SQLite 与 PostgreSQL 均增量升级到 0009 (head)，历史数据保留。
+- 后端测试：30 passed；前端构建通过。
+- 真实浏览器（桌面+手机）：37/37，覆盖公式表原页分式/上下标、长讲义第 15–17 页打开第 16 页、个人/共享/他人权限、旧材料缺原件提示与重传、题号证据（同题重复/不同题/模拟复用/近期答错）、计划依据、错题重做与模拟卷回归。
+- 图像核验：桌面与手机原页截图中弹窗页码正确，分式/上下标/求和等排版清晰可读，无裁切。
+- 真实 PostgreSQL：PDF 原页与掌握度 11/11；重启后端容器后原件（pdfdata 卷）与状态证据 5/5。
+- 回归：账号浏览器 27/27；PG 基线 22/22；PG 模拟考试 33/33；PG 重启持久化 12/12。
+
+
+## 12. 追加复核（2026-12-05，新用户体验收口与参赛功能核对）
+
+- 实际检查页面并修复主流程问题：材料面板误将材料名标为“当前考试”；新增全局当前考试/关联课程/范围/材料归属上下文条；补“还没有导入材料”“无可用考点”提示；登录/退出即时清空各面板并刷新；切换材料清空选中节点；切换课程/考试同步并清理模拟卷旧配置。
+- 真实 PostgreSQL + Compose + Nginx（18080）新用户端到端：33/33（独立账号、演示·高等数学、真实 MaaS 上传、原页、单题练习、错题/计划、模拟准备/补题/开始/交卷、证据、第二账号一致与隔离、另一浏览器恢复）。
+- 桌面/手机 UI 检查：18/18；截图视觉核验无遮挡/无溢出/按钮可点。
+- 账号切换与考试切换：11/11（退出清空、重新登录恢复、公共↔个人考试上下文同步）。
+- 后端重启持久化：6/6（PDF 原件、原页、个人考试、模拟卷分数、学习记录）。
+- SQLite 账号浏览器回归：27/27；后端测试 30 passed；前端构建通过；SQLite/PostgreSQL 均 0009 (head)。
+- 生成 docs/参赛功能核对与剩余计划.md；未初始化 Git、未建云资源、未验证公网 HTTPS/外部真实手机/开源仓库；单进程补题锁限制保留。
+
+
+
+## 13. 追加复核（2026-12-05，学习提示与我来讲一遍）
+
+- 增量迁移 0010（assistant_messages.mode/detail）；SQLite 与 PostgreSQL 均升级到 0010 (head)，历史消息保留。
+- 同一材料助手扩展“自由提问/学习提示/我来讲一遍”三模式；物理页码引用；提示禁泄露答案；讲述逐字引用与无依据降级；模拟进行中阻断卷内考点。
+- 后端测试 32 passed；前端构建通过。
+- 真实 AI + PostgreSQL：50/50（数学/生物两学科、四类讲述输入、逐级提示、模拟阻断、双账号隔离、重新登录恢复）；重启后端后 4/4。
+- 桌面/手机 UI：17/17；截图 assistant-hint-desktop.png、assistant-hint-level2-desktop.png、assistant-explain-desktop.png、assistant-mobile.png；人工抽查反馈语义与引用。
+- 限制：提示防泄露为提示词+关键词拦截，非形式化证明；单进程补题锁保留；未创建云资源、未初始化 Git。

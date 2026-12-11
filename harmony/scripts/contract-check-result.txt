@@ -1,0 +1,71 @@
+[PASS] POST /api/session :: HTTP 200
+[PASS] GET /api/materials :: HTTP 200 materials=0
+[PASS] GET /api/courses :: HTTP 200 courses=6
+[PASS] GET /api/exams :: HTTP 200 exams=5
+[PASS] GET /api/learning/records?days=7 :: HTTP 200 days=7
+[PASS] GET /api/notes :: HTTP 200 notes=0
+[PASS] GET /api/companion :: HTTP 200
+[INFO] GET /api/learning/end-summary :: HTTP 409（当前无学习窗口，属可操作提示的预期分支）
+[INFO] GET /api/materials/{id}/state :: 无本人材料（guest/空账号），跳过
+[PASS] GET /api/exams/{id}/map :: HTTP 200 nodes=0 edges=0
+
+=== JSON ===
+{
+  "base": "http://127.0.0.1:18080",
+  "time": "2026-12-05T18:08:38.745Z",
+  "pass": 8,
+  "fail": 0,
+  "info": 2,
+  "results": [
+    {
+      "name": "POST /api/session",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /api/materials",
+      "result": "PASS",
+      "detail": "HTTP 200 materials=0"
+    },
+    {
+      "name": "GET /api/courses",
+      "result": "PASS",
+      "detail": "HTTP 200 courses=6"
+    },
+    {
+      "name": "GET /api/exams",
+      "result": "PASS",
+      "detail": "HTTP 200 exams=5"
+    },
+    {
+      "name": "GET /api/learning/records?days=7",
+      "result": "PASS",
+      "detail": "HTTP 200 days=7"
+    },
+    {
+      "name": "GET /api/notes",
+      "result": "PASS",
+      "detail": "HTTP 200 notes=0"
+    },
+    {
+      "name": "GET /api/companion",
+      "result": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "GET /api/learning/end-summary",
+      "result": "INFO",
+      "detail": "HTTP 409（当前无学习窗口，属可操作提示的预期分支）"
+    },
+    {
+      "name": "GET /api/materials/{id}/state",
+      "result": "INFO",
+      "detail": "无本人材料（guest/空账号），跳过"
+    },
+    {
+      "name": "GET /api/exams/{id}/map",
+      "result": "PASS",
+      "detail": "HTTP 200 nodes=0 edges=0"
+    }
+  ]
+}

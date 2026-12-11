@@ -1,0 +1,327 @@
+{
+  "src": "C:\\Users\\jkl\\Downloads\\nengkao\\harmony",
+  "dst": "C:\\Users\\jkl\\Documents\\deepseek-harness\\default-workspace\\harmony\\DshPhone\\nengkao-harmony",
+  "time": "2026-12-06T09:39:09.695Z",
+  "total": 53,
+  "mismatch": 2,
+  "rows": [
+    {
+      "path": ".gitignore",
+      "status": "DIFF",
+      "src": "4b13fc07a561a4f0ebdde70bbb7282e56edbdd40b2ce40a034ad73fe2ca1a356",
+      "dst": "b80311c9c54f70cf1226f8735c63332c1df6fadef1aeec5903fb7db10721c906"
+    },
+    {
+      "path": "AppScope/app.json5",
+      "status": "MATCH",
+      "src": "3e46b15970e0de7bc341b7e45f8e01d975bb78a086e6ebe824933110acbb8713",
+      "dst": "3e46b15970e0de7bc341b7e45f8e01d975bb78a086e6ebe824933110acbb8713"
+    },
+    {
+      "path": "AppScope/resources/base/element/string.json",
+      "status": "MATCH",
+      "src": "e00f55e79561724d12d6f17f23839e6348dd3a1b2b06457c4a9adc1a22c5ea48",
+      "dst": "e00f55e79561724d12d6f17f23839e6348dd3a1b2b06457c4a9adc1a22c5ea48"
+    },
+    {
+      "path": "AppScope/resources/base/media/app_icon.svg",
+      "status": "MATCH",
+      "src": "73f46259dbffe378b66dd02929fd64271906f640fc33eeeab0e88811fe1db2d9",
+      "dst": "73f46259dbffe378b66dd02929fd64271906f640fc33eeeab0e88811fe1db2d9"
+    },
+    {
+      "path": "README.md",
+      "status": "MATCH",
+      "src": "87798474c9d21d0f6142ec5ea7d9cbd73be39a6e3bbbca4363f7938527dba4b6",
+      "dst": "87798474c9d21d0f6142ec5ea7d9cbd73be39a6e3bbbca4363f7938527dba4b6"
+    },
+    {
+      "path": "build-profile.json5",
+      "status": "DIFF",
+      "src": "1c747a1823bdc2b8ade6b087a76c917250effa1b542df7781333571623261bf4",
+      "dst": "b71ef0e5426e77c28efd14bd808f07a345f5b103056f8214eaf42e908e0c4ecd"
+    },
+    {
+      "path": "entry/build-profile.json5",
+      "status": "MATCH",
+      "src": "3109bd5dc3d1e1e8574b42a711bd22f25a0047036302ebb22a13523b039a3533",
+      "dst": "3109bd5dc3d1e1e8574b42a711bd22f25a0047036302ebb22a13523b039a3533"
+    },
+    {
+      "path": "entry/hvigorfile.ts",
+      "status": "MATCH",
+      "src": "31dc31524e380d2b4b988492e66f6114059ea72d03c73594d033bfd215bdfa47",
+      "dst": "31dc31524e380d2b4b988492e66f6114059ea72d03c73594d033bfd215bdfa47"
+    },
+    {
+      "path": "entry/oh-package.json5",
+      "status": "MATCH",
+      "src": "edcbb15e8e074283eb91776f4d6073ce849154b868453bbd378881c9495f9d58",
+      "dst": "edcbb15e8e074283eb91776f4d6073ce849154b868453bbd378881c9495f9d58"
+    },
+    {
+      "path": "entry/src/main/ets/common/AppStore.ets",
+      "status": "MATCH",
+      "src": "8f4c654fe36f9c40fd53154da11ec88d058104c9b025da5737a74d8a8f342e8b",
+      "dst": "8f4c654fe36f9c40fd53154da11ec88d058104c9b025da5737a74d8a8f342e8b"
+    },
+    {
+      "path": "entry/src/main/ets/common/StudyApi.ets",
+      "status": "MATCH",
+      "src": "ca6da06d10c4377edcc8c827acb9702f3d71245c141e30c8ed62a75c0b81065e",
+      "dst": "ca6da06d10c4377edcc8c827acb9702f3d71245c141e30c8ed62a75c0b81065e"
+    },
+    {
+      "path": "entry/src/main/ets/entryability/EntryAbility.ets",
+      "status": "MATCH",
+      "src": "e1a9923e04488cdd65e59de5414ef5a6419b79c23e85d774697fd474bb9f902e",
+      "dst": "e1a9923e04488cdd65e59de5414ef5a6419b79c23e85d774697fd474bb9f902e"
+    },
+    {
+      "path": "entry/src/main/ets/pages/Index.ets",
+      "status": "MATCH",
+      "src": "c3d7aa2df603cfdfcb8b53f435ea0af66150c207f17dccd458e0eec71f16afb0",
+      "dst": "c3d7aa2df603cfdfcb8b53f435ea0af66150c207f17dccd458e0eec71f16afb0"
+    },
+    {
+      "path": "entry/src/main/ets/view/AccountPage.ets",
+      "status": "MATCH",
+      "src": "f26bb9662395cae02e632726efa5876eb3d9a3d324e28e3bc5d34b0d1f67f04d",
+      "dst": "f26bb9662395cae02e632726efa5876eb3d9a3d324e28e3bc5d34b0d1f67f04d"
+    },
+    {
+      "path": "entry/src/main/ets/view/AssistantTab.ets",
+      "status": "MATCH",
+      "src": "fa4eb114d07ed596ba26a181ff4b0e41307b4584ffe5a2ba2b99df94fe5cb861",
+      "dst": "fa4eb114d07ed596ba26a181ff4b0e41307b4584ffe5a2ba2b99df94fe5cb861"
+    },
+    {
+      "path": "entry/src/main/ets/view/CompanionPage.ets",
+      "status": "MATCH",
+      "src": "0c881705cb01e03475ce685ec8d288b6cdaf5f83b1b46b37c29f69db29cef960",
+      "dst": "0c881705cb01e03475ce685ec8d288b6cdaf5f83b1b46b37c29f69db29cef960"
+    },
+    {
+      "path": "entry/src/main/ets/view/CompanionView.ets",
+      "status": "MATCH",
+      "src": "7131610abef67533063759b0b19c9e1941456fcfb0f37f0abaf80ac661b30e1f",
+      "dst": "7131610abef67533063759b0b19c9e1941456fcfb0f37f0abaf80ac661b30e1f"
+    },
+    {
+      "path": "entry/src/main/ets/view/CreateExamPage.ets",
+      "status": "MATCH",
+      "src": "0721ce3bd95e8e41162cba793dee18c69381f28547041cc75e3ffc09733464c4",
+      "dst": "0721ce3bd95e8e41162cba793dee18c69381f28547041cc75e3ffc09733464c4"
+    },
+    {
+      "path": "entry/src/main/ets/view/FocusPage.ets",
+      "status": "MATCH",
+      "src": "9df8151670052c492ef3da43b1024a32832b6a1a411cfffd6c9173258b6d9208",
+      "dst": "9df8151670052c492ef3da43b1024a32832b6a1a411cfffd6c9173258b6d9208"
+    },
+    {
+      "path": "entry/src/main/ets/view/HomeTabs.ets",
+      "status": "MATCH",
+      "src": "e57835bd96ecc45d60bff2e555c5f0db2c9f4377ce9e1240cdf2b5e8dd596c9b",
+      "dst": "e57835bd96ecc45d60bff2e555c5f0db2c9f4377ce9e1240cdf2b5e8dd596c9b"
+    },
+    {
+      "path": "entry/src/main/ets/view/LibraryPage.ets",
+      "status": "MATCH",
+      "src": "1722e20386ad30e8a785768226d1bf9dd69de70ae0f16cca5b8335a803067f11",
+      "dst": "1722e20386ad30e8a785768226d1bf9dd69de70ae0f16cca5b8335a803067f11"
+    },
+    {
+      "path": "entry/src/main/ets/view/MapPage.ets",
+      "status": "MATCH",
+      "src": "e466b46c615ee3153c221071fcb79c6366950a08d1b4361cf26f0651cd48ced1",
+      "dst": "e466b46c615ee3153c221071fcb79c6366950a08d1b4361cf26f0651cd48ced1"
+    },
+    {
+      "path": "entry/src/main/ets/view/MockPage.ets",
+      "status": "MATCH",
+      "src": "f34398f1da14de72325c2673a5d117df41eaf64202f8d8bf7aad0a289962fcfb",
+      "dst": "f34398f1da14de72325c2673a5d117df41eaf64202f8d8bf7aad0a289962fcfb"
+    },
+    {
+      "path": "entry/src/main/ets/view/NotesTab.ets",
+      "status": "MATCH",
+      "src": "20bdbde261ff3eb51d8b222694655464489792e203b4ee2c15990a5a1700dc50",
+      "dst": "20bdbde261ff3eb51d8b222694655464489792e203b4ee2c15990a5a1700dc50"
+    },
+    {
+      "path": "entry/src/main/ets/view/PracticeTab.ets",
+      "status": "MATCH",
+      "src": "e55311932662a02d168a14037e655f8dd24cb86baddef4802259d9659dc46557",
+      "dst": "e55311932662a02d168a14037e655f8dd24cb86baddef4802259d9659dc46557"
+    },
+    {
+      "path": "entry/src/main/ets/view/RecordsPage.ets",
+      "status": "MATCH",
+      "src": "bcf77f67bfc07450069cb78ffb6470d029a5425ad8b339f60195c7e2ceff9148",
+      "dst": "bcf77f67bfc07450069cb78ffb6470d029a5425ad8b339f60195c7e2ceff9148"
+    },
+    {
+      "path": "entry/src/main/ets/view/ReviewPage.ets",
+      "status": "MATCH",
+      "src": "fd62aedf7be966205a7de29368f9fd240ef83c633fd9c48973003b17b449c9cb",
+      "dst": "fd62aedf7be966205a7de29368f9fd240ef83c633fd9c48973003b17b449c9cb"
+    },
+    {
+      "path": "entry/src/main/ets/view/SourceTab.ets",
+      "status": "MATCH",
+      "src": "d53a517f74aff2dcd0036bada816cec66b3374bef27775979815f38d58653f4a",
+      "dst": "d53a517f74aff2dcd0036bada816cec66b3374bef27775979815f38d58653f4a"
+    },
+    {
+      "path": "entry/src/main/ets/view/StudyPointPage.ets",
+      "status": "MATCH",
+      "src": "52c602a7367319cd44e9f85f9de89941f15e44759bed451ecc98e9749507098a",
+      "dst": "52c602a7367319cd44e9f85f9de89941f15e44759bed451ecc98e9749507098a"
+    },
+    {
+      "path": "entry/src/main/ets/view/TodayPage.ets",
+      "status": "MATCH",
+      "src": "2c4cca19aeb324bce0d02eecacba2dbe92cd7f8219421d6a57a700ea6df4b82e",
+      "dst": "2c4cca19aeb324bce0d02eecacba2dbe92cd7f8219421d6a57a700ea6df4b82e"
+    },
+    {
+      "path": "entry/src/main/module.json5",
+      "status": "MATCH",
+      "src": "b57363d0c2c3bddbd25a74dc9cb9b3bf284e242177ed9b24d5bfa3157e106567",
+      "dst": "b57363d0c2c3bddbd25a74dc9cb9b3bf284e242177ed9b24d5bfa3157e106567"
+    },
+    {
+      "path": "entry/src/main/resources/base/element/color.json",
+      "status": "MATCH",
+      "src": "0ee5af4d21970c8e09ba027dd33a3f9f5498e9ff350ff5ca3250685e9a64f6a3",
+      "dst": "0ee5af4d21970c8e09ba027dd33a3f9f5498e9ff350ff5ca3250685e9a64f6a3"
+    },
+    {
+      "path": "entry/src/main/resources/base/element/string.json",
+      "status": "MATCH",
+      "src": "1dea38d0b22a1bc2bf4d132f852e198d227c250ca85e74a05862b407d1122b15",
+      "dst": "1dea38d0b22a1bc2bf4d132f852e198d227c250ca85e74a05862b407d1122b15"
+    },
+    {
+      "path": "entry/src/main/resources/base/media/app_icon.svg",
+      "status": "MATCH",
+      "src": "73f46259dbffe378b66dd02929fd64271906f640fc33eeeab0e88811fe1db2d9",
+      "dst": "73f46259dbffe378b66dd02929fd64271906f640fc33eeeab0e88811fe1db2d9"
+    },
+    {
+      "path": "entry/src/main/resources/base/profile/main_pages.json",
+      "status": "MATCH",
+      "src": "926c91233cea5a64abc2c5cfa03742eae4630d65601e100903aabe92df876377",
+      "dst": "926c91233cea5a64abc2c5cfa03742eae4630d65601e100903aabe92df876377"
+    },
+    {
+      "path": "hvigor/hvigor-config.json5",
+      "status": "MATCH",
+      "src": "83a9a2400b91f497b1f20f845c48c74c06f7dc9076fb422e33a00ac6c2049224",
+      "dst": "83a9a2400b91f497b1f20f845c48c74c06f7dc9076fb422e33a00ac6c2049224"
+    },
+    {
+      "path": "hvigorfile.ts",
+      "status": "MATCH",
+      "src": "4a824bb60369e60fcdfc9ae4dffb47ae08d990935017704bf86accb41d92bf4c",
+      "dst": "4a824bb60369e60fcdfc9ae4dffb47ae08d990935017704bf86accb41d92bf4c"
+    },
+    {
+      "path": "oh-package.json5",
+      "status": "MATCH",
+      "src": "2a7a3c42ed4b613d8c898a83fe8030f1a7094456eadd48215187f89664cc7e99",
+      "dst": "2a7a3c42ed4b613d8c898a83fe8030f1a7094456eadd48215187f89664cc7e99"
+    },
+    {
+      "path": "scripts/build-final.log",
+      "status": "MATCH",
+      "src": "d82b82163a73dcbc02861430ab699fb2a53838137f0cd59187e9afbeb94f349d",
+      "dst": "d82b82163a73dcbc02861430ab699fb2a53838137f0cd59187e9afbeb94f349d"
+    },
+    {
+      "path": "scripts/build.ps1",
+      "status": "MATCH",
+      "src": "b3354333b1424c9dba42f140a14dfd4f272801190e7a9d257372bac83d590c04",
+      "dst": "b3354333b1424c9dba42f140a14dfd4f272801190e7a9d257372bac83d590c04"
+    },
+    {
+      "path": "scripts/c-extra-static-result.txt",
+      "status": "MATCH",
+      "src": "9f174b3a81d07504b12fd650698d14a3a287e883e2b2dfcb4659688dc0ea6be8",
+      "dst": "9f174b3a81d07504b12fd650698d14a3a287e883e2b2dfcb4659688dc0ea6be8"
+    },
+    {
+      "path": "scripts/c-extra-static.mjs",
+      "status": "MATCH",
+      "src": "e0cee73d09573fc226298a44aa42b8ab12f7b804666aa75d2c12c02a339e3f9c",
+      "dst": "e0cee73d09573fc226298a44aa42b8ab12f7b804666aa75d2c12c02a339e3f9c"
+    },
+    {
+      "path": "scripts/contract-catalog-result.txt",
+      "status": "MATCH",
+      "src": "357e3e5a37c181f19dcab5b2ee3f02e3b094835f8539ba71f7ade4aa3592b719",
+      "dst": "357e3e5a37c181f19dcab5b2ee3f02e3b094835f8539ba71f7ade4aa3592b719"
+    },
+    {
+      "path": "scripts/contract-catalog.mjs",
+      "status": "MATCH",
+      "src": "67402aba358d5dcd1ac455b69ed76e1eaea30dbca71f568433274d91d897ad4c",
+      "dst": "67402aba358d5dcd1ac455b69ed76e1eaea30dbca71f568433274d91d897ad4c"
+    },
+    {
+      "path": "scripts/contract-check-result.txt",
+      "status": "MATCH",
+      "src": "0b2fc521cad3d419f20b5321cfd4fe846a8ca0ce24f1bc2f237ecd272ce2983e",
+      "dst": "0b2fc521cad3d419f20b5321cfd4fe846a8ca0ce24f1bc2f237ecd272ce2983e"
+    },
+    {
+      "path": "scripts/contract-check.mjs",
+      "status": "MATCH",
+      "src": "bec88c5956318cbe9c695db63c3e0c4b6b188cccd813e0b52f12fdcd4858bb19",
+      "dst": "bec88c5956318cbe9c695db63c3e0c4b6b188cccd813e0b52f12fdcd4858bb19"
+    },
+    {
+      "path": "scripts/contract-extra-result.txt",
+      "status": "MATCH",
+      "src": "209c3fc4f9405ed8bc54997aedb4f0e784fab215cb0bb27ce877a71c24fbf5b3",
+      "dst": "209c3fc4f9405ed8bc54997aedb4f0e784fab215cb0bb27ce877a71c24fbf5b3"
+    },
+    {
+      "path": "scripts/contract-extra.mjs",
+      "status": "MATCH",
+      "src": "b12d1e39059c2f2e2418954b0bfda2d14e360302f8222efd44d6bf19681a3199",
+      "dst": "b12d1e39059c2f2e2418954b0bfda2d14e360302f8222efd44d6bf19681a3199"
+    },
+    {
+      "path": "scripts/contract-loggedin-result.txt",
+      "status": "MATCH",
+      "src": "be3e3acaede77c8843114810ae0810f4b6085f83f4f5972e166e441069d3a671",
+      "dst": "be3e3acaede77c8843114810ae0810f4b6085f83f4f5972e166e441069d3a671"
+    },
+    {
+      "path": "scripts/contract-loggedin.mjs",
+      "status": "MATCH",
+      "src": "4c175ea23972982c3a3662dff8cf9d0e319eb4c0864b24d91748a30c82ac378f",
+      "dst": "4c175ea23972982c3a3662dff8cf9d0e319eb4c0864b24d91748a30c82ac378f"
+    },
+    {
+      "path": "scripts/static-check-result.txt",
+      "status": "MATCH",
+      "src": "1fae14cbfc1bbb20e042464389ea9a5a6fcc10a01a54257b002e0e86a0cf34a6",
+      "dst": "1fae14cbfc1bbb20e042464389ea9a5a6fcc10a01a54257b002e0e86a0cf34a6"
+    },
+    {
+      "path": "scripts/static-check.mjs",
+      "status": "MATCH",
+      "src": "cdf0b7fe1fb470755f1039aa38e71a8e174eddd20b2d2c7b535e82ff10853b08",
+      "dst": "cdf0b7fe1fb470755f1039aa38e71a8e174eddd20b2d2c7b535e82ff10853b08"
+    },
+    {
+      "path": "scripts/sync-report.mjs",
+      "status": "MATCH",
+      "src": "e059dd352124572d806374085f2f69de3dff7b8d68f1e6846637247bf30e934a",
+      "dst": "e059dd352124572d806374085f2f69de3dff7b8d68f1e6846637247bf30e934a"
+    }
+  ]
+}

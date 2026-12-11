@@ -1,0 +1,109 @@
+[PASS] NavDestination() >= 7 :: count=7
+[PASS] 无 HTTP PATCH（API17 兼容） :: no PATCH
+[PASS] 无 WebView :: no WebView
+[PASS] 无 MaaS Key 常量 :: no key
+[PASS] 不调用所有者 /activate :: no activate
+[PASS] StudyApi 提供原位 updateNote :: updateNote
+[PASS] StudyApi.updateNote 使用 PUT :: PUT
+[PASS] StudyApi 提供 unenroll :: unenroll
+[PASS] LibraryPage 有纳入/移出入口 :: enroll ui
+[PASS] StudyPointPage 有纳入/移出入口且限制 personal :: enroll ui
+[PASS] MapPage 画布点击命中 :: canvas tap
+[PASS] MapPage 网格最小间距布局 :: grid
+[PASS] MapPage 打开节点携带稳定 id 与 personal :: personal flag
+[PASS] NotesTab 原位更新同一 id :: updateNote
+[PASS] NotesTab 成功后触发 first_note :: first_note
+[PASS] RecordsPage 原位更新同一 id :: updateNote
+[PASS] PracticeTab 作答成功触发 first_answer/learning_event :: events
+[PASS] PracticeTab 解析快照含选项与正确答案 :: snapshot
+[PASS] AssistantTab 引用收藏用对应 citation.page_no :: citation page
+[PASS] CompanionView 使用 restUntil 截止并恢复 :: restUntil
+
+=== JSON ===
+{
+  "time": "2026-12-06T03:02:26.608Z",
+  "pass": 20,
+  "fail": 0,
+  "results": [
+    {
+      "name": "NavDestination() >= 7",
+      "pass": true
+    },
+    {
+      "name": "无 HTTP PATCH（API17 兼容）",
+      "pass": true
+    },
+    {
+      "name": "无 WebView",
+      "pass": true
+    },
+    {
+      "name": "无 MaaS Key 常量",
+      "pass": true
+    },
+    {
+      "name": "不调用所有者 /activate",
+      "pass": true
+    },
+    {
+      "name": "StudyApi 提供原位 updateNote",
+      "pass": true
+    },
+    {
+      "name": "StudyApi.updateNote 使用 PUT",
+      "pass": true
+    },
+    {
+      "name": "StudyApi 提供 unenroll",
+      "pass": true
+    },
+    {
+      "name": "LibraryPage 有纳入/移出入口",
+      "pass": true
+    },
+    {
+      "name": "StudyPointPage 有纳入/移出入口且限制 personal",
+      "pass": true
+    },
+    {
+      "name": "MapPage 画布点击命中",
+      "pass": true
+    },
+    {
+      "name": "MapPage 网格最小间距布局",
+      "pass": true
+    },
+    {
+      "name": "MapPage 打开节点携带稳定 id 与 personal",
+      "pass": true
+    },
+    {
+      "name": "NotesTab 原位更新同一 id",
+      "pass": true
+    },
+    {
+      "name": "NotesTab 成功后触发 first_note",
+      "pass": true
+    },
+    {
+      "name": "RecordsPage 原位更新同一 id",
+      "pass": true
+    },
+    {
+      "name": "PracticeTab 作答成功触发 first_answer/learning_event",
+      "pass": true
+    },
+    {
+      "name": "PracticeTab 解析快照含选项与正确答案",
+      "pass": true
+    },
+    {
+      "name": "AssistantTab 引用收藏用对应 citation.page_no",
+      "pass": true
+    },
+    {
+      "name": "CompanionView 使用 restUntil 截止并恢复",
+      "pass": true
+    }
+  ]
+}

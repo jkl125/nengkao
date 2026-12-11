@@ -1,0 +1,13 @@
+course "地图空状态验收课程": nodes=0 edges=0 materials=0
+course "演示·生物": nodes=0 edges=0 materials=0
+course "演示·高等数学": nodes=48 edges=42 materials=6
+course "生物": nodes=4 edges=4 materials=1
+course "线性代数": nodes=0 edges=0 materials=0
+course "高等数学": nodes=28 edges=28 materials=7
+TOTAL courses=6 withData=3 nodes=80 edges=74
+exam "演示·生物": nodes=0 edges=0
+exam "演示·高等数学": nodes=48 edges=42
+exam "生物": nodes=4 edges=4
+exam "考研数学": nodes=28 edges=28
+exam "高等数学": nodes=28 edges=28
+TOTAL exams=5 mapNodes=108 mapEdges=102

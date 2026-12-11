@@ -1,0 +1,175 @@
+{
+  "contract": "docs/collaboration/ocean-20261209/implementation-contract.md",
+  "base_url": "http://127.0.0.1:18080",
+  "environment": "local docker backend, readiness login",
+  "checks": [
+    {
+      "name": "真实登录",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /api/exams",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /api/companion/knowledge 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "knowledge 响应含 exam_id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "knowledge 响应含 items",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "knowledge 响应含 fed_today_count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "knowledge 响应含 note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "知识清单只含已验证引文",
+      "ok": true,
+      "detail": "items=1"
+    },
+    {
+      "name": "知识清单不越考试范围",
+      "ok": true,
+      "detail": "scope=['代入一点求截距b']"
+    },
+    {
+      "name": "知识清单字段齐全",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "POST /api/companion/feed 首次",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "首次投喂 created=True",
+      "ok": true,
+      "detail": "created=True（若当天已投喂过，幂等命中为正常）"
+    },
+    {
+      "name": "重复投喂 created=False",
+      "ok": true,
+      "detail": "status=200 created=False"
+    },
+    {
+      "name": "重复投喂不增加今日数",
+      "ok": true,
+      "detail": "1 -> 1"
+    },
+    {
+      "name": "GET /api/companion 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "prefs.placement 缺省/合法",
+      "ok": true,
+      "detail": "placement=global"
+    },
+    {
+      "name": "companion 保留旧字段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "投喂出现在 feeds",
+      "ok": true,
+      "detail": "feeds=1"
+    },
+    {
+      "name": "feeds 回放来源可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "feeds 含物理页与日期",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "feed 不混入 milestones",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "PUT prefs.placement=ocean",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "prefs 部分合并不丢 motion",
+      "ok": true,
+      "detail": "motion=standard 原值=standard"
+    },
+    {
+      "name": "placement 生效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "非法 placement 422",
+      "ok": true,
+      "detail": "status=422"
+    },
+    {
+      "name": "恢复原 placement",
+      "ok": true,
+      "detail": "placement=global"
+    },
+    {
+      "name": "未知考试 404",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "未知节点 404",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "投喂未改动掌握度/节点状态",
+      "ok": true,
+      "detail": "比较 31 个节点"
+    }
+  ],
+  "test_data": {
+    "exam_id": "e56f1603a740451eaf19352405b4e9e9",
+    "scope_titles": [
+      "代入一点求截距b"
+    ],
+    "fed_node": {
+      "node_id": "a7e4377bd570414c9aa2c39b3baa0abc",
+      "title": "代入一点求截距b",
+      "page_no": 2
+    }
+  },
+  "notes": [
+    "本次投喂只写伴侣事件；如当天已投喂过，首次 created=False 属幂等命中，不代表失败。",
+    "验收会在本地库留下一条伴侣 feed 事件与临时 prefs 读写（已恢复原值），未新增考试/资料。"
+  ],
+  "logged_in": true,
+  "summary": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0
+  }
+}

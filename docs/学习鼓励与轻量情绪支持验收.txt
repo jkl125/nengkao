@@ -1,0 +1,46 @@
+能考：学习鼓励与轻量情绪支持
+日期：2026-12-05
+
+用户要求：提供简单但真实可见的情绪价值，在现有学习流程中落地。
+
+实现：
+1. 首页“按自己的节奏来”，可点“换一句鼓励”，三条固定支持文案。
+2. 真实判分之后分别展示答对/答错支持文案，保留原判分、解析和出处。
+3. 学习提示与“我来讲一遍”分别鼓励正常求助与先表达已有理解。
+4. 材料/课程计划存在顺延任务时展示时间预算说明，避免将顺延归咎于用户。
+5. 模拟考试结果页强调一次练习结果不是对人的评价；不在进行中的考试中加入会干扰计时的交互。
+6. 顶部“学习鼓励”开关控制全部鼓励，浏览器 localStorage 仅保存显示偏好，不记录心情或账号/答案数据；关闭偏好刷新后保留。
+7. 修正两个空计划提示，不再把“没有排入任务”暗示为“全部掌握”。
+
+边界：
+固定规则与文案，不增加模型调用、数据库字段或云费用。
+不修改标准答案、判分、掌握度、计划排序、模拟考试倒计时。
+不制造学习时长、连续打卡、进步或能力指标；不承诺考试分数，不引入心理诊断/治疗能力。
+偏好只在当前浏览器保存，不是账号跨设备设置。
+
+修改文件：
+src/composables/useLearningEncouragement.ts（新增）
+src/components/LearningEncouragement.vue（新增）
+src/App.vue
+src/components/NodePractice.vue
+src/components/MaterialAssistant.vue
+src/components/MaterialExamPanel.vue
+src/components/CourseExamPanel.vue
+src/components/SimulationPanel.vue
+
+验证：
+vue-tsc --noEmit 通过；Vite 生产构建通过，60 modules。
+Chrome 桌面/390px 窄屏共 17 项检查通过（results.json）。
+组件交互验收使用实际 Vue 组件、固定的练习接口响应，明确不代表真实 AI 生成效果；未提交真实作答或调用模型。
+首页开关检查加载当前 App.vue 并连接本地开发 API，以新访客验证；不改现有账号的个人数据。
+截图已实际读取检查：鼓励可读、判分与解析仍清晰、手机无横向溢出；首页文案与全局开关可见。
+本轮未改后端，不重跑后端全量测试；后端此前独立验证 40 passed 属于前一轮证据。
+
+验收工具问题：初始浏览器验收页面缺少 Vue 模板编译器，且空材料接口响应缺少 materials=[]，导致测试页面错误。已修正验收工具并重跑，最终 17/17；未将这些验收夹具问题当作产品缺陷。
+
+参考（仅借鉴做法，不宣称本产品有同等学习效果）：
+Khan Academy 的友善辅导描述：https://en.khanacademy.org/college-careers-more/khanmigo-for-students/x5443352261243283%3Aintroducing-khanmigo/x5443352261243283%3Agetting-started-with-khanmigo/a/how-should-i-talk-to-khanmigo
+Duolingo 的鼓励与学习习惯介绍：https://blog.duolingo.com/language-learning-acquisition/
+
+本地部署补充：仅重建 nengkao-pgtest 前端容器，后端/数据库未重启。18080 实际入口检查 3/3，通过：首页鼓励可见、关闭偏好刷新保留、390px 无横向溢出。三个容器均 healthy。
+后续云上传预览包已刷新：81 文件，敏感路径匹配 0；包含 LearningEncouragement.vue 与 useLearningEncouragement.ts。SHA256：9BCABB362707F0201860295A867B0B04D67813F6CE17D793E26860B4E23AECD2。未上传。

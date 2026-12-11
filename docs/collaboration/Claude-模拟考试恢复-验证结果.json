@@ -1,0 +1,293 @@
+{
+  "time": "2026-12-07T11:11:09.762Z",
+  "scope": "MockPage 恢复逻辑；源码静态断言 + 辅助模块真实转译执行 + 往返时序模型。非真机 UI、非 ArkUI 编译、非真实后端/真实模型。",
+  "pass": 54,
+  "fail": 0,
+  "result": "PASS",
+  "helperTranspileDiagnostics": 0,
+  "protectedFiles": {
+    "harmony/entry/src/main/ets/view/OceanCompanion.ets": "CHANGED: 78634ca2017bc9526125c58fc5e5eea245c91c9929b63d58619bf1eb3f0c8dbf",
+    "harmony/entry/src/main/ets/view/HomeTabs.ets": "unchanged",
+    "harmony/entry/src/main/ets/common/StudyApi.ets": "CHANGED: b190600fab93e504b567125e4cd840eb4c7e5ddb04717491df6e2ee2ec4c4a54",
+    "harmony/entry/src/main/ets/common/AppStore.ets": "CHANGED: d20fe9a40a0a627e66dc25f5927dab3b9626d5500ab1eeff95b69ceb9c3d62a2",
+    "harmony/entry/src/main/ets/entryability/EntryAbility.ets": "CHANGED: c15f1c338ddddf25b1fb6f1617c32fd07a85c6ebc9a54eacacbfae7a38d6c0a1",
+    "src/components/OceanCompanion.vue": "unchanged",
+    "src/components/StudyCompanion.vue": "unchanged",
+    "src/App.vue": "unchanged",
+    "backend/app/main.py": "CHANGED: 33177faedea124fbaa1471520cda9a0534003c5e1c71f079eee25b9e4821f783",
+    "Dockerfile": "unchanged",
+    "docs/当前交付索引.md": "CHANGED: 12a324aba04f4ae0179c9470964fc2a426881591be3fdf0061f0440c1b455416"
+  },
+  "results": [
+    {
+      "name": "辅助模块可被 TypeScript 转译（0 语法错误）",
+      "result": "PASS",
+      "detail": "diagnostics=0"
+    },
+    {
+      "name": "辅助模块导出 MockExamGuard 与五个纯函数",
+      "result": "PASS",
+      "detail": "MockExamGuard,mockCanAnswer,mockQuietFor,mockShouldAutoSubmit,mockSeqCurrent,mockViewMatches"
+    },
+    {
+      "name": "无写请求时接受最新 GET",
+      "result": "PASS",
+      "detail": "fetch accepted"
+    },
+    {
+      "name": "GET 在途时开始写请求，旧 GET 不得回填（防止覆盖新作答）",
+      "result": "PASS",
+      "detail": "stale GET rejected"
+    },
+    {
+      "name": "写请求在途时禁止发起新的校验 GET",
+      "result": "PASS",
+      "detail": "fetch blocked"
+    },
+    {
+      "name": "两次 GET 乱序到达：只接受后发的一次",
+      "result": "PASS",
+      "detail": "latest fetch only"
+    },
+    {
+      "name": "写请求完成后的新 GET 可回填（恢复校准通道）",
+      "result": "PASS",
+      "detail": "post-mutation fetch accepted"
+    },
+    {
+      "name": "身份切换替换 guard 后，旧请求不干扰新身份的时序计数",
+      "result": "PASS",
+      "detail": "isolated guard"
+    },
+    {
+      "name": "draft 且本地时间未到、无请求在途才允许作答",
+      "result": "PASS",
+      "detail": "draft/60/idle"
+    },
+    {
+      "name": "本地显示到期后禁止继续作答",
+      "result": "PASS",
+      "detail": "draft/0"
+    },
+    {
+      "name": "请求在途时禁止重复作答",
+      "result": "PASS",
+      "detail": "busy"
+    },
+    {
+      "name": "已交卷/准备中均禁止作答",
+      "result": "PASS",
+      "detail": "submitted/ready"
+    },
+    {
+      "name": "模拟静默仅对答题中成立",
+      "result": "PASS",
+      "detail": "quiet policy"
+    },
+    {
+      "name": "到期自动交卷只尝试一次（attempted 后不再自动触发）",
+      "result": "PASS",
+      "detail": "auto submit once"
+    },
+    {
+      "name": "未到期/请求在途时不自动交卷",
+      "result": "PASS",
+      "detail": "guard conditions"
+    },
+    {
+      "name": "列表序号判定：只有最新一次加载可写状态",
+      "result": "PASS",
+      "detail": "seq rule"
+    },
+    {
+      "name": "视图判定：离开当前卷/换卷后旧响应不得回填",
+      "result": "PASS",
+      "detail": "view rule"
+    },
+    {
+      "name": "乱序：较旧的加载失败不会覆盖较新的成功列表",
+      "result": "PASS",
+      "detail": "papers=[\"new-list\"], msg=\"\""
+    },
+    {
+      "name": "乱序：较旧的成功加载不会覆盖较新的失败提示，也不落旧列表",
+      "result": "PASS",
+      "detail": "papers=[], msg=\"新请求失败（模拟）\""
+    },
+    {
+      "name": "无竞争时加载正常写入",
+      "result": "PASS",
+      "detail": "normal load"
+    },
+    {
+      "name": "复现：无时序保护时旧校准快照会把已选答案覆盖成未选",
+      "result": "PASS",
+      "detail": "unguarded.selected=null"
+    },
+    {
+      "name": "修复：有时序保护时旧校准快照被丢弃，已选答案保留",
+      "result": "PASS",
+      "detail": "guarded.selected=0"
+    },
+    {
+      "name": "旧校准失败在新校准成功之后到达时被丢弃",
+      "result": "PASS",
+      "detail": "stale failure rejected"
+    },
+    {
+      "name": "校准 GET 在途时发生新写请求，其失败提示也不得回填",
+      "result": "PASS",
+      "detail": "failure gated by mutation"
+    },
+    {
+      "name": "返回列表后旧卷作答成功响应被丢弃，不会把旧卷塞回",
+      "result": "PASS",
+      "detail": "paper=undefined"
+    },
+    {
+      "name": "返回列表后旧卷交卷失败响应被丢弃，不污染列表提示",
+      "result": "PASS",
+      "detail": "no stale error"
+    },
+    {
+      "name": "仍在同一卷视图时响应正常回填（视图判定不是一刀切丢弃）",
+      "result": "PASS",
+      "detail": "same view applied"
+    },
+    {
+      "name": "到期自动交卷失败后只自动尝试一次",
+      "result": "PASS",
+      "detail": "attempted once"
+    },
+    {
+      "name": "重试交卷幂等：同一张卷只完成一次终局计分",
+      "result": "PASS",
+      "detail": "submitCalls=2, finalizeCalls=1"
+    },
+    {
+      "name": "重试后仍为同一张卷且进入已交卷状态",
+      "result": "PASS",
+      "detail": "submitted"
+    },
+    {
+      "name": "已交卷后作答入口关闭、静默解除",
+      "result": "PASS",
+      "detail": "closed"
+    },
+    {
+      "name": "MockPage 引入并实例化纯逻辑辅助模块",
+      "result": "PASS",
+      "detail": "import/instantiate"
+    },
+    {
+      "name": "每个写请求都登记 beginMutation（作答/开始/交卷/补题/打开/创建）",
+      "result": "PASS",
+      "detail": "count=6"
+    },
+    {
+      "name": "校准与刷新都使用 beginFetch/acceptFetch 时序校验",
+      "result": "PASS",
+      "detail": "beginFetch=2, acceptFetch=3"
+    },
+    {
+      "name": "所有异步响应同时校验认证代次",
+      "result": "PASS",
+      "detail": "count=15"
+    },
+    {
+      "name": "所有异步响应同时校验销毁状态",
+      "result": "PASS",
+      "detail": "count=31"
+    },
+    {
+      "name": "列表加载用 mockSeqCurrent 丢弃乱序/重复的旧响应（成功与失败都校验）",
+      "result": "PASS",
+      "detail": "count=4"
+    },
+    {
+      "name": "load 在赋值 examId 前先校验代次（旧身份迟到 exams 不回填）",
+      "result": "PASS",
+      "detail": "order ok"
+    },
+    {
+      "name": "load 的失败分支同样校验序号（较旧失败不覆盖较新成功）",
+      "result": "PASS",
+      "detail": "catch gated"
+    },
+    {
+      "name": "resync 的失败分支核对时序 stamp 与当前卷 id（旧失败不污染新状态）",
+      "result": "PASS",
+      "detail": "resync failure gated"
+    },
+    {
+      "name": "视图代次在进入/退出卷时前进",
+      "result": "PASS",
+      "detail": "viewGen bumps=4"
+    },
+    {
+      "name": "作答/交卷/补题/开始的成功与失败响应都核对视图代次",
+      "result": "PASS",
+      "detail": "count=8"
+    },
+    {
+      "name": "返回列表前进视图代次并随后刷新列表",
+      "result": "PASS",
+      "detail": "return list"
+    },
+    {
+      "name": "手动交卷失败后入口与文案一致（重试交卷）",
+      "result": "PASS",
+      "detail": "consistent retry"
+    },
+    {
+      "name": "手动交卷失败标记在成功/换卷/返回时复位",
+      "result": "PASS",
+      "detail": "reset count=8"
+    },
+    {
+      "name": "身份切换清静默/清考试范围/换 guard/释放 busy",
+      "result": "PASS",
+      "detail": "auth reset"
+    },
+    {
+      "name": "重复交卷/并发交卷被 busy 拦截",
+      "result": "PASS",
+      "detail": "busy guard"
+    },
+    {
+      "name": "到期自动交卷走 mockShouldAutoSubmit 单次策略",
+      "result": "PASS",
+      "detail": "policy wired"
+    },
+    {
+      "name": "选项按钮以 mockCanAnswer 控制可用性",
+      "result": "PASS",
+      "detail": "answer gate"
+    },
+    {
+      "name": "到期后不再显示“交卷并查看结果”，改为明确“重试交卷”",
+      "result": "PASS",
+      "detail": "retry ui"
+    },
+    {
+      "name": "校准失败提供“重试校准”，列表失败提供“重试加载”",
+      "result": "PASS",
+      "detail": "retry buttons"
+    },
+    {
+      "name": "返回列表/回到本页会刷新列表状态",
+      "result": "PASS",
+      "detail": "list refresh"
+    },
+    {
+      "name": "模拟静默由 mockQuietFor 统一决定（恢复/打开/开始）",
+      "result": "PASS",
+      "detail": "quiet unified"
+    },
+    {
+      "name": "辅助模块无外部依赖（不含 @kit 导入）",
+      "result": "PASS",
+      "detail": "pure module"
+    }
+  ]
+}
