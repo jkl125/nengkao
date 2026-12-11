@@ -27,6 +27,48 @@
 | 部署 | Nginx + Docker Compose |
 | 开发平台 | 华为云码道 CodeArts + 自研 `nengkao-study-planner` Skill |
 
+## 功能展示
+
+> 截图来自开发期 Web / 鸿蒙验收记录，界面数据为验收账号，非真实学习成果统计。
+
+### Web 端（Vue 3）
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/showcase/web-today.png" width="100%"><br><sub>今日 · 学习总览</sub></td>
+    <td align="center" width="33%"><img src="docs/showcase/web-materials.png" width="100%"><br><sub>资料与材料导入</sub></td>
+    <td align="center" width="33%"><img src="docs/showcase/web-knowledge-map.png" width="100%"><br><sub>可导航知识地图</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/showcase/web-study.png" width="100%"><br><sub>学习页 · 原页与学习助手</sub></td>
+    <td align="center" width="33%"><img src="docs/showcase/web-practice.png" width="100%"><br><sub>练习与作答</sub></td>
+    <td align="center" width="33%"><img src="docs/showcase/web-mock-exam.png" width="100%"><br><sub>模拟考试</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/showcase/web-focus.png" width="100%"><br><sub>专注 · 计时统计</sub></td>
+    <td align="center" width="33%"><img src="docs/showcase/web-records.png" width="100%"><br><sub>学习记录与小结</sub></td>
+    <td align="center" width="33%"><img src="docs/showcase/web-companion.png" width="100%"><br><sub>小考的海 · 知识陪伴</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="docs/showcase/web-courses.png" width="100%"><br><sub>课程与考试</sub></td>
+    <td align="center" width="33%"><img src="docs/showcase/web-account.png" width="100%"><br><sub>账号与数据隔离</sub></td>
+    <td align="center" width="33%"></td>
+  </tr>
+</table>
+
+### 鸿蒙原生端（ArkTS / ArkUI）
+
+<table>
+  <tr>
+    <td align="center" width="16%"><img src="docs/showcase/native-today.jpeg" width="100%"><br><sub>今日</sub></td>
+    <td align="center" width="16%"><img src="docs/showcase/native-records-summary.jpeg" width="100%"><br><sub>学习记录与小结</sub></td>
+    <td align="center" width="16%"><img src="docs/showcase/native-records-trend.jpeg" width="100%"><br><sub>近 7 日趋势</sub></td>
+    <td align="center" width="16%"><img src="docs/showcase/native-review.jpeg" width="100%"><br><sub>复习</sub></td>
+    <td align="center" width="16%"><img src="docs/showcase/native-focus.jpeg" width="100%"><br><sub>专注</sub></td>
+    <td align="center" width="16%"><img src="docs/showcase/native-ocean.jpeg" width="100%"><br><sub>小考的海</sub></td>
+  </tr>
+</table>
+
 ## 目录结构
 
 ```
