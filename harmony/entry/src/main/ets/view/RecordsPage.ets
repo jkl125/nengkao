@@ -349,16 +349,22 @@ export struct RecordsPage {
         } else {
           Text('整段聚合暂不可用；不累加每日去重题数。').fontSize(13).lineHeight(20).fontColor(UiTheme.muted).width('100%');
         }
-        Text('每日练习不同题目 · 单位：道').fontSize(12).fontColor(UiTheme.muted).width('100%');
+        Text('浅蓝为练习题数，深蓝为其中独立答对过的题数').fontSize(12).fontColor(UiTheme.muted).width('100%');
         if (this.records!.days.length > 0) {
           Row({ space: 2 }) {
             ForEach(this.records!.days, (d: LearningDay) => {
               Column({ space: 5 }) {
                 Text(d.questions.toString()).fontSize(12).fontColor(UiTheme.ink).textAlign(TextAlign.Center).width('100%');
-                Column().height(this.barHeight(d.questions)).width(14).backgroundColor(UiTheme.action).borderRadius(3);
+                Stack({ alignContent: Alignment.Bottom }) {
+                  Column().height(this.barHeight(d.questions)).width(16).backgroundColor('#CBDEF6').borderRadius(3)
+                  Column().height(this.barHeight(d.independent_correct)).width(16).backgroundColor(UiTheme.action).borderRadius(3)
+                }.height(72)
                 Text(this.shortDate(d.date)).fontSize(12).fontColor(UiTheme.muted).textAlign(TextAlign.Center).width('100%');
-              }.layoutWeight(1).height(114).justifyContent(FlexAlign.End).accessibilityText(d.date + '，练习 ' + d.questions + ' 道')
-            }, (d: LearningDay): string => d.date + ':' + d.questions.toString())
+              }.layoutWeight(1).height(114).justifyContent(FlexAlign.End).borderRadius(8)
+                .backgroundColor(this.selectedDate === d.date ? '#EDF4FC' : Color.Transparent)
+                .onClick(() => { this.selectedDate = d.date; })
+                .accessibilityText(d.date + '，练习 ' + d.questions + ' 道，其中独立答对过 ' + d.independent_correct + ' 道')
+            }, (d: LearningDay): string => d.date + ':' + d.questions.toString() + ':' + d.independent_correct.toString())
           }.height(114).width('100%').alignItems(VerticalAlign.Bottom).id('records-chart')
           Row({ space: 8 }) {
             Text('查看某日').fontSize(13).fontColor(UiTheme.muted);
@@ -366,7 +372,7 @@ export struct RecordsPage {
               .id('records-day-select').onSelect((index: number) => { this.selectDay(index); });
           }.width('100%')
           if (this.selectedDay()) {
-            Text(this.selectedDate + ' · 作答 ' + this.selectedDay()!.attempts + ' 次 · 不同题目 ' + this.selectedDay()!.questions + ' 道')
+            Text(this.selectedDate + ' · 作答 ' + this.selectedDay()!.attempts + ' 次 · 独立答对过 ' + this.selectedDay()!.independent_correct + ' / ' + this.selectedDay()!.questions + ' 道')
               .fontSize(13).lineHeight(20).fontColor(UiTheme.ink).width('100%');
           }
           Button(this.evidenceExpanded ? '收起当日作答依据' : '展开当日作答依据', { type: ButtonType.Normal, buttonStyle: ButtonStyleMode.TEXTUAL })
@@ -390,7 +396,7 @@ export struct RecordsPage {
                   Text('练习 ' + d.questions + ' 道 · 作答 ' + d.attempts + ' 次').fontSize(13).fontColor(UiTheme.ink).layoutWeight(1);
                 }.width('100%')
               }.height(44).width('100%').backgroundColor(Color.Transparent).onClick(() => { this.selectedDate = d.date; this.evidenceExpanded = true; })
-            }, (d: LearningDay): string => d.date + ':' + d.questions.toString() + ':' + d.attempts.toString())
+            }, (d: LearningDay): string => d.date + ':' + d.questions.toString() + ':' + d.independent_correct.toString() + ':' + d.attempts.toString())
           }
         } else {
           Text('本期没有逐日数据；刷新后重试，缺失数据不会当作零。').fontSize(13).lineHeight(20).fontColor(UiTheme.muted).width('100%');

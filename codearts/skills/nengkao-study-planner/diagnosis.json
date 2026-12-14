@@ -1,0 +1,57 @@
+{
+  "exam": "三天后数学测验（一次函数）",
+  "budgetMinutes": 15,
+  "daysToExam": 3,
+  "students": [
+    {
+      "name": "甲",
+      "points": {
+        "read-coords": {
+          "status": "mastered",
+          "errorPattern": null,
+          "evidence": "两题中均能正确读出两点坐标，错误发生在取点顺序环节而非读坐标"
+        },
+        "slope": {
+          "status": "needs_hint",
+          "errorPattern": "计算斜率时，分子和分母使用了不一致的取点顺序",
+          "evidence": "两题斜率均错，均为分子取 B→A、分母取 A→B 的不一致顺序"
+        },
+        "intercept": {
+          "status": "untested",
+          "errorPattern": null,
+          "evidence": "斜率算错导致代入值无效，无法据此判断截距掌握情况"
+        },
+        "two-point-form": {
+          "status": "untested",
+          "errorPattern": null,
+          "evidence": "依赖斜率与截距两个先修环节，尚无有效完整作答"
+        }
+      }
+    },
+    {
+      "name": "乙",
+      "points": {
+        "read-coords": {
+          "status": "mastered",
+          "errorPattern": null,
+          "evidence": "两次独立求斜率全对，读坐标环节间接验证无碍"
+        },
+        "slope": {
+          "status": "mastered",
+          "errorPattern": null,
+          "evidence": "两次独立求斜率均正确，未使用提示"
+        },
+        "intercept": {
+          "status": "needs_hint",
+          "errorPattern": "代入计算错误",
+          "evidence": "两次把已知点代入 y=kx+b 求截距都算错"
+        },
+        "two-point-form": {
+          "status": "untested",
+          "errorPattern": null,
+          "evidence": "截距环节不稳，完整流程尚无有效作答"
+        }
+      }
+    }
+  ]
+}

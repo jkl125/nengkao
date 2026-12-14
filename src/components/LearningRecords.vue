@@ -112,7 +112,7 @@ function weekLabel(iso: string) {
 function barHeight(questions: unknown) {
   const value = num(questions)
   if (value <= 0) return 0
-  return Math.max(8, Math.round((value / maxDayQuestions.value) * 100))
+  return value / maxDayQuestions.value * 100
 }
 function selectDay(date: string) {
   // 再次点选同一天收起明细，避免 7 日整段证据长期占屏。
@@ -376,25 +376,25 @@ async function remove(n: NoteVM) {
           </div>
           <span class="range-label">{{ rangeLabel }}<template v-if="records?.as_of"> · 截至 {{ fmtClock(records.as_of) }}</template></span>
         </header>
-        <div class="day-chart" role="list" aria-label="近 7 日每天练习的不同题目数">
+        <p class="chart-key">整柱为练习题数，深蓝部分为其中独立答对过的题数。点选日期查看明细。</p>
+        <div class="day-chart" role="group" aria-label="近 7 日每天练习的不同题目数">
           <button
             v-for="d in days"
             :key="d.date"
             class="day-col"
             :class="{ selected: selectedDay?.date === d.date }"
-            role="listitem"
-            :aria-label="`${d.date}，${d.questions} 道不同题目`"
+            :aria-label="`${d.date}，${d.questions} 道不同题目，其中独立答对过 ${d.independent_correct} 道`"
             :aria-pressed="selectedDay?.date === d.date"
             @click="selectDay(d.date)"
           >
             <span class="day-count">{{ d.questions }}</span>
-            <span class="day-track"><i :style="{ height: barHeight(d.questions) + '%' }"></i></span>
+            <span class="day-track"><i :style="{ height: barHeight(d.questions) + '%' }"></i><i class="independent" :style="{height: barHeight(d.independent_correct)+'%'}"></i></span>
             <span class="day-week">{{ weekLabel(d.date) }}</span>
             <span class="day-date">{{ shortDate(d.date) }}</span>
           </button>
         </div>
         <p v-if="periodStats && Number(periodStats.questions) > 0" class="period-summary">
-          共 <b>{{ periodStats.questions }}</b> 道不同题目，独立答对过 <b>{{ periodStats.independent_correct }}</b> 道，<b>{{ studyDays }}</b> 天有学习。
+          共 <b>{{ periodStats.questions }}</b> 道不同题目，独立答对过 <b>{{ periodStats.independent_correct }}</b> 道，<b>{{ studyDays }}</b> 天有作答。
         </p>
         <p v-else-if="periodStats" class="muted small">近 7 日还没有作答。</p>
         <p v-else class="muted small">整段汇总暂不可用，请刷新重试。</p>
@@ -644,8 +644,12 @@ async function remove(n: NoteVM) {
 .day-col.selected { background: #eef2fa; }
 .day-count { font-size: 12px; font-weight: 650; color: #4b5a70; font-variant-numeric: tabular-nums; }
 .day-track { width: 100%; max-width: 26px; height: 92px; background: transparent; border-radius: 0; border-bottom: 1px solid var(--line); box-sizing: border-box; display: flex; align-items: flex-end; overflow: hidden; }
-.day-track i { display: block; width: 100%; background: #8ba6d1; border-radius: 4px 4px 0 0; transition: height .2s ease; }
-.day-col.selected .day-track i { background: #365fc1; }
+.chart-key{color:#536884;font-size:13px;line-height:1.6}
+.day-track{position:relative}
+.day-track i { position:absolute;bottom:0;left:0;display: block; width: 100%; background: #8ba6d1; border-radius: 4px 4px 0 0; transition: height .2s ease; }
+.day-track i{background:#cbdef6}
+.day-track i.independent{background:#365fc1}
+.day-col.selected{box-shadow:inset 0 -3px #365fc1}
 .day-week { font-size: 11px; color: #5b6b83; }
 .day-date { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .period-summary { margin: 2px 0 0; font-size: 14px; line-height: 1.7; color: #4b5a70; }

@@ -87,7 +87,8 @@ export struct OceanCompanion {
       if (Math.abs(dx) + Math.abs(dy) > 5) { this.dragged = true; }
       this.px = this.clampX(this.startX + dx); this.py = this.clampY(this.startY + dy); this.facing = dx > 0 ? -1 : 1;
     } else if (event.type === TouchType.Up) {
-      this.setDragging(false); this.tx = this.px; this.ty = this.py; this.nextTurn = Date.now() + 4000;
+      this.setDragging(false);
+      if (!this.food && !this.knowledgeBubble) { this.tx = this.px; this.ty = this.py; } this.nextTurn = Date.now() + 4000;
       if (this.dragged) { this.lastDragEnd = Date.now(); this.react(); this.say('嘿，兜了一小圈！再让我自己游一会。'); this.log = '刚刚 · 带着小考游了一圈'; }
       else if (Date.now() - this.lastTap < 350) { this.lastTap = 0; this.roll(); }
       else { this.lastTap = Date.now(); this.pet(); }
@@ -111,7 +112,7 @@ export struct OceanCompanion {
     }
     if (this.dragging || this.hidden || this.motion !== 'standard' || (!this.swimming && !this.food && !this.knowledgeBubble)) { return; }
     const dx = this.tx - this.px; const dy = this.ty - this.py; const distance = Math.sqrt(dx * dx + dy * dy);
-    if (distance > 2) { const step = Math.min(distance, this.food || this.knowledgeBubble ? 11 : 2.6); this.facing = dx > 0 ? -1 : 1; this.px += dx / distance * step; this.py += dy / distance * step; }
+    if (distance > 2) { const step = Math.min(distance, this.food || this.knowledgeBubble ? 11 : 2.6); if (Math.abs(dx) > 2) { this.facing = dx > 0 ? -1 : 1; } this.px += dx / distance * step; this.py += dy / distance * step; }
     else if (this.food) { this.eat(); }
     else if (this.knowledgeBubble) { this.eatKnowledge(); }
     else if (Date.now() > this.nextTurn) { this.target(Math.random() * (this.seaWidth - 120), 65 + Math.random() * (this.seaHeight - 205)); this.nextTurn = Date.now() + 5000; }
@@ -133,9 +134,10 @@ export struct OceanCompanion {
     this.knowledgeBubble = true;
     this.knowledgeBubbleX = this.clampX(this.px > this.seaWidth / 2 ? this.px - 108 : this.px + 108);
     this.knowledgeBubbleY = this.clampY(this.py > 130 ? this.py - 52 : this.py + 52);
-    this.target(this.knowledgeBubbleX - 52, this.knowledgeBubbleY - 40);
+
     this.say('知识气泡飞过来啦！');
     this.flashStage('知识气泡：' + item.title + '，小考去追！');
+    this.target(this.knowledgeBubbleX - 52, this.knowledgeBubbleY - 40);
     setTimeout(() => { this.scroller.scrollTo({ xOffset: 0, yOffset: 0 }); }, 0);
   }
   private flashStage(text: string): void {

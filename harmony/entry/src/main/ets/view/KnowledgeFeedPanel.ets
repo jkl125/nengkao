@@ -16,14 +16,21 @@ export struct KnowledgeFeedPanel {
   @State fedToday: number = 0;
   @State msg: string = '';
   @State error: string = '';
+  @State query: string = '';
+  @State revealed: string = '';
+  private revision: number = 0;
   @State showAll: boolean = false;
   @StorageLink('authGen') @Watch('onAuth') authGen: number = 0;
   private disposed: boolean = false;
 
   aboutToAppear(): void { this.disposed = false; }
-  aboutToDisappear(): void { this.disposed = true; }
+  aboutToDisappear(): void { this.disposed = true; this.revision++; this.busyNode = ''; }
 
   onAuth(): void {
+    this.revision++;
+    this.busyNode = '';
+    this.query = '';
+    this.revealed = '';
     this.items = [];
     this.examId = '';
     this.note = '';
@@ -36,6 +43,12 @@ export struct KnowledgeFeedPanel {
   private api(): StudyApi | undefined { return AppStore.ensureApi(); }
 
   private async load(): Promise<void> {
+    const request = ++this.revision;
+    this.items = [];
+    this.examId = '';
+    this.fedToday = 0;
+    this.revealed = '';
+    this.note = '';
     const api = this.api();
     if (!api) {
       this.error = '还没有连接服务，无法读取知识点。';
@@ -48,7 +61,7 @@ export struct KnowledgeFeedPanel {
     this.msg = '';
     try {
       const ex = await api.exams();
-      if (gen !== AppStore.authGen || this.disposed) { return; }
+      if (gen !== AppStore.authGen || this.disposed || request !== this.revision) { return; }
       const eid = ex.current_exam_id ? ex.current_exam_id : (ex.exams.length > 0 ? ex.exams[0].id : '');
       if (!eid) {
         this.items = [];
@@ -56,22 +69,29 @@ export struct KnowledgeFeedPanel {
         return;
       }
       const r = await api.companionKnowledge(eid);
-      if (gen !== AppStore.authGen || this.disposed) { return; }
+      if (gen !== AppStore.authGen || this.disposed || request !== this.revision) { return; }
       this.examId = r.exam_id ? r.exam_id : eid;
       this.items = r.items ? r.items : [];
       this.note = r.note ? r.note : '';
       this.fedToday = r.fed_today_count ? r.fed_today_count : 0;
       this.showAll = false;
     } catch (e) {
-      if (gen === AppStore.authGen && !this.disposed) {
+      if (gen === AppStore.authGen && !this.disposed && request === this.revision) {
         this.error = (e as Error).message;
       }
     } finally {
-      if (gen === AppStore.authGen && !this.disposed) { this.loading = false; }
+      if (gen === AppStore.authGen && !this.disposed && request === this.revision) { this.loading = false; }
     }
   }
 
+  private matches(): CompanionKnowledgeItem[] {
+    const key = this.query.trim().toLowerCase();
+    return this.items.filter((item: CompanionKnowledgeItem): boolean =>
+      (item.title + ' ' + item.material_filename + ' ' + item.evidence_quote).toLowerCase().includes(key));
+  }
+
   private toggle(): void {
+    if (this.busyNode) { return; }
     this.open = !this.open;
     if (this.open) { this.load(); }
   }
@@ -107,12 +127,13 @@ export struct KnowledgeFeedPanel {
       return;
     }
     const gen = AppStore.authGen;
+    const request = this.revision;
     this.busyNode = item.node_id;
     this.msg = '';
     this.error = '';
     try {
       const r = await api.feedCompanion(this.examId, item.node_id);
-      if (gen !== AppStore.authGen || this.disposed) { return; }
+      if (gen !== AppStore.authGen || this.disposed || request !== this.revision) { return; }
       const created = r.created === true;
       if (r.fed_today_count !== undefined) {
         this.fedToday = r.fed_today_count;
@@ -120,14 +141,14 @@ export struct KnowledgeFeedPanel {
         this.fedToday = this.fedToday + 1;
       }
       this.msg = created ? ('喂到「' + item.title + '」啦，只记录陪伴，不增加掌握度。') : (r.note ? r.note : '这个知识点今天已经喂过了。');
-      if (created) { this.markFed(item.node_id); }
+      this.markFed(item.node_id);
       this.onFed(item, created);
     } catch (e) {
-      if (gen === AppStore.authGen && !this.disposed) {
+      if (gen === AppStore.authGen && !this.disposed && request === this.revision) {
         this.error = '投喂没有成功：' + (e as Error).message + '；可重试。';
       }
     } finally {
-      if (gen === AppStore.authGen) { this.busyNode = ''; }
+      if (gen === AppStore.authGen && request === this.revision) { this.busyNode = ''; }
     }
   }
 
@@ -138,7 +159,7 @@ export struct KnowledgeFeedPanel {
         Button(this.open ? '收起' : '选择知识点', { type: ButtonType.Normal }).height(44).fontSize(14)
           .backgroundColor(Color.Transparent).fontColor('#365FC1').onClick(() => { this.toggle(); });
       }.width('100%')
-      Text('从你有权访问、带原文依据的知识点里主动选一个；只记录陪伴，不影响成绩与掌握度。').fontSize(13).lineHeight(20).fontColor('#626F84').width('100%');
+      Text('先用自己的话讲一遍，再展开原文核对。投喂只记陪伴，不计成绩。').fontSize(13).lineHeight(20).fontColor('#626F84').width('100%');
       if (this.open) {
         if (this.loading) {
           Text('正在读取可投喂知识点…').fontSize(14).fontColor('#626F84').width('100%');
@@ -162,26 +183,41 @@ export struct KnowledgeFeedPanel {
               .backgroundColor(Color.Transparent).fontColor('#365FC1').onClick(() => { this.load(); });
           }.width('100%')
         }
-        ForEach(this.showAll ? this.items : this.items.slice(0, 3), (item: CompanionKnowledgeItem) => {
+        if (this.items.length > 0) {
+          TextInput({ text: this.query, placeholder: '搜索考点、资料或原文' }).height(44).fontSize(14)
+            .backgroundColor('#EDF6F7').borderRadius(10).onChange((value: string) => {
+              this.query = value; this.showAll = false; this.revealed = '';
+            })
+          if (this.matches().length === 0) {
+            Button('没有匹配项 · 清空搜索').backgroundColor(Color.Transparent).fontColor('#176675')
+              .onClick(() => { this.query = ''; })
+          }
+        }
+        ForEach(this.showAll ? this.matches() : this.matches().slice(0, 3), (item: CompanionKnowledgeItem) => {
           Column({ space: 6 }) {
             Text(item.title).fontSize(15).fontWeight(FontWeight.Bold).fontColor('#26344B').width('100%');
             Text((item.material_filename ? item.material_filename : '材料') + ' · 第 ' + item.page_no + ' 页').fontSize(13).lineHeight(20).fontColor('#626F84').width('100%');
-            Text('“' + item.evidence_quote + '”').fontSize(13).lineHeight(20).fontColor('#48537A').width('100%');
-            Row({ space: 8 }) {
-              Button(item.fed_today ? '今天已投喂' : (this.busyNode === item.node_id ? '投喂中…' : '投喂这个知识点'), { type: ButtonType.Normal })
+            if (this.revealed === item.node_id) {
+              Text('“' + item.evidence_quote + '”').fontSize(13).lineHeight(20).fontColor('#48537A').width('100%');
+            }
+            Row({ space: 4 }) {
+              Button(this.revealed === item.node_id ? '收起原文' : '核对原文', { type: ButtonType.Normal })
+                .height(44).fontSize(14).layoutWeight(1).backgroundColor(Color.Transparent).fontColor('#176675')
+                .onClick(() => { this.revealed = this.revealed === item.node_id ? '' : item.node_id; })
+              Button(item.fed_today ? '已投喂' : (this.busyNode === item.node_id ? '投喂中…' : '投喂'), { type: ButtonType.Normal })
                 .height(44).fontSize(14).layoutWeight(1)
-                .backgroundColor(item.fed_today ? '#E9EEF8' : '#365FC1')
-                .fontColor(item.fed_today ? '#626F84' : '#FFFFFF')
+                .backgroundColor(Color.Transparent)
+                .fontColor(item.fed_today ? '#626F84' : '#365FC1')
                 .enabled(!this.busyNode && !item.fed_today).onClick(() => { this.feed(item); });
-              Button('去学习', { type: ButtonType.Normal }).height(44).fontSize(14).width(96)
+              Button('看原页', { type: ButtonType.Normal }).height(44).fontSize(14).layoutWeight(1)
                 .backgroundColor(Color.Transparent).fontColor('#365FC1')
                 .onClick(() => { this.openNode(item); });
             }.width('100%')
           }.alignItems(HorizontalAlign.Start).padding(12).backgroundColor('#F7F9FF').borderRadius(10).width('100%')
-        }, (item: CompanionKnowledgeItem) => item.node_id)
-        if (this.items.length > 3) {
+        }, (item: CompanionKnowledgeItem) => item.node_id + ':' + (item.fed_today ? 'fed' : 'new'))
+        if (this.matches().length > 3) {
           Row() {
-            Button(this.showAll ? '收起知识点' : ('更多知识点（' + (this.items.length - 3).toString() + '）'), { type: ButtonType.Normal })
+            Button(this.showAll ? '收起知识点' : ('更多知识点（' + (this.matches().length - 3).toString() + '）'), { type: ButtonType.Normal })
               .height(44).fontSize(14).backgroundColor(Color.Transparent).fontColor('#365FC1')
               .onClick(() => { this.showAll = !this.showAll; });
           }.width('100%')

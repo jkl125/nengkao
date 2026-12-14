@@ -55,6 +55,23 @@ const feedNote = ref('')
 const feedError = ref('')
 const feedBusy = ref(false)
 let knowledgeRequest = 0
+let feedGeneration = 0
+const query = ref('')
+const revealed = ref('')
+const matches = computed(() => {
+  const key = query.value.trim().toLowerCase()
+  return sortedKnowledge.value.filter(item =>
+    [item.title, item.material_filename, item.evidence_quote].join(' ').toLowerCase().includes(key))
+})
+function resetDeck() {
+  ++feedGeneration
+  ++knowledgeRequest
+  query.value = revealed.value = ''
+  knowledge.value = null
+  knowledgeLoading.value = feedBusy.value = false
+  knowledgeError.value = ''
+  fedTodayCount.value = 0
+}
 
 const name = computed(() => companion.value?.nickname || '小考')
 const placement = computed<CompanionPlacement>(() => resolvePlacement(companion.value))
@@ -80,6 +97,7 @@ let pressX = 0
 let pressY = 0
 let originX = 0
 let originY = 0
+const pointer = ref(-1)
 let moved = false
 let clickTimer: ReturnType<typeof setTimeout> | undefined
 let reactionTimer: ReturnType<typeof setTimeout> | undefined
@@ -150,7 +168,7 @@ function frame(t: number) {
         const d = Math.hypot(dx, dy)
         if (d > 8) {
           const step = Math.min(d, 175 * dt)
-          facing.value = dx > 0 ? -1 : 1
+          if (Math.abs(dx) > 2) facing.value = dx > 0 ? -1 : 1
           x.value += (dx / d) * step / r.width
           y.value += (dy / d) * step / r.height
         } else {
@@ -162,7 +180,7 @@ function frame(t: number) {
         const d = Math.hypot(dx, dy)
         if (d > 2) {
           const step = Math.min(d, 145 * dt)
-          facing.value = dx > 0 ? -1 : 1
+          if (Math.abs(dx) > 2) facing.value = dx > 0 ? -1 : 1
           x.value += (dx / d) * step / r.width
           y.value += (dy / d) * step / r.height
         } else {
@@ -174,7 +192,7 @@ function frame(t: number) {
         const d = Math.hypot(dx, dy)
         if (d > 2) {
           const step = Math.min(d, 42 * dt)
-          facing.value = dx > 0 ? -1 : 1
+          if (Math.abs(dx) > 2) facing.value = dx > 0 ? -1 : 1
           x.value += (dx / d) * step / r.width
           y.value += (dy / d) * step / r.height
         } else if (t > nextTurn) {
@@ -194,6 +212,7 @@ function down(e: PointerEvent) {
   releaseScroll()
   releaseScrollGuard = acquireDragScrollGuard(cancel)
   fish.value?.focus({ preventScroll: true })
+  pointer.value = e.pointerId
   dragging.value = true
   moved = false
   pressX = e.clientX
@@ -203,7 +222,7 @@ function down(e: PointerEvent) {
   fish.value?.setPointerCapture(e.pointerId)
 }
 function move(e: PointerEvent) {
-  if (!dragging.value) return
+  if (!dragging.value || pointer.value !== e.pointerId) return
   const r = sea.value!.getBoundingClientRect()
   const dx = e.clientX - pressX
   const dy = e.clientY - pressY
@@ -214,7 +233,7 @@ function move(e: PointerEvent) {
   if (Math.abs(dx) > 4) facing.value = dx > 0 ? -1 : 1
 }
 function up(e: PointerEvent) {
-  if (!dragging.value) return
+  if (!dragging.value || pointer.value !== e.pointerId) return
   releaseScroll()
   dragging.value = false
   fish.value?.releasePointerCapture(e.pointerId)
@@ -438,6 +457,7 @@ function toggleKnowledge() {
 
 function chooseKnowledge(item: CompanionKnowledgeItem) {
   if (hiddenEffective.value || props.focused || feedBusy.value || !selectedExamId.value) return
+  if (restUntil.value) endRest()
   selectedKnowledge.value = item
   feedResult.value = null
   feedCreated.value = null
@@ -470,6 +490,7 @@ async function finishKnowledge(retry = false) {
   if (feedBusy.value || !selectedKnowledge.value || !selectedExamId.value) return
   if (!retry && feedState.value !== 'chasing') return
   feedBusy.value = true
+  const generation = ++feedGeneration
   feedState.value = 'posting'
   feedError.value = ''
   if (retry) {
@@ -482,6 +503,7 @@ async function finishKnowledge(retry = false) {
   mood.value = 'thinking'
   try {
     const res = await feedCompanionKnowledge(examId, item.node_id)
+    if (generation !== feedGeneration) return
     const result = res.item || item
     feedResult.value = result
     feedCreated.value = !!res.created
@@ -500,6 +522,7 @@ async function finishKnowledge(retry = false) {
       note('今天已喂过同一知识点，未重复记录')
     }
   } catch (e) {
+    if (generation !== feedGeneration) return
     feedState.value = 'error'
     feedError.value = (e as Error).message || '投喂失败，请重试'
     feedResult.value = null
@@ -507,6 +530,7 @@ async function finishKnowledge(retry = false) {
     say('这颗知识泡泡还没吃到，海水有点急。可以再试一次。')
     note('投喂没有完成，等待重试')
   } finally {
+    if (generation !== feedGeneration) return
     feedBusy.value = false
     knowledgeBubble.value = null
     if (feedState.value === 'done' || feedState.value === 'error') {
@@ -547,7 +571,7 @@ function studySelected(tab: StudyTab) {
 
 function onAuth() {
   cancel()
-  knowledgeRequest++
+  resetDeck()
   try {
     sessionStorage.removeItem('nengkao:ocean-rest')
   } catch {
@@ -600,7 +624,7 @@ watch(companion, (p) => {
 }, { immediate: true })
 
 watch(selectedExamId, () => {
-  if (!knowledgeDeckOpen.value) return
+  resetDeck()
   feedResult.value = null
   selectedKnowledge.value = null
   knowledgeBubble.value = null
@@ -608,7 +632,7 @@ watch(selectedExamId, () => {
   feedCreated.value = null
   feedNote.value = ''
   feedError.value = ''
-  void loadKnowledge()
+  if (knowledgeDeckOpen.value) void loadKnowledge()
 })
 
 watch(noAuto, (value) => {
@@ -675,6 +699,8 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  ++feedGeneration
+  ++knowledgeRequest
   cancel()
   cancelAnimationFrame(raf)
   clearInterval(clockTimer)
@@ -705,7 +731,7 @@ onBeforeUnmount(() => {
       <span class="kb-icon"><AppIcon name="notes" :size="22" /></span>
       <span class="kb-label">{{ shortTitle(knowledgeBubble.item.title) }}</span>
      </div>
-     <button ref="fish" class="ocean-fish" data-testid="ocean-fish" :class="[reaction,{held:dragging}]" :style="{left:x*100+'%',top:y*100+'%'}" aria-label="小考，可拖动、点击摸摸、双击翻身；方向键移动" @pointerdown.stop.prevent="down" @pointermove.stop="move" @pointerup.stop="up" @pointercancel="cancel" @lostpointercapture="cancel" @dblclick.stop="flip" @click.stop @keydown.enter.prevent="pet" @keydown.space.prevent="pet" @keydown.left.prevent="keyMove(-.06,0)" @keydown.right.prevent="keyMove(.06,0)" @keydown.up.prevent="keyMove(0,-.06)" @keydown.down.prevent="keyMove(0,.06)">
+     <button ref="fish" class="ocean-fish" data-testid="ocean-fish" :class="[reaction,{held:dragging}]" :style="{left:x*100+'%',top:y*100+'%'}" aria-label="小考，可拖动、点击摸摸、双击翻身；方向键移动" @pointerdown.stop.prevent="down" @pointermove.stop="move" @pointerup.stop="up" @pointercancel="pointer===$event.pointerId && cancel()" @lostpointercapture="pointer===$event.pointerId && cancel()" @dblclick.stop="flip" @click.stop @keydown.enter.prevent="pet" @keydown.space.prevent="pet" @keydown.left.prevent="keyMove(-.06,0)" @keydown.right.prevent="keyMove(.06,0)" @keydown.up.prevent="keyMove(0,-.06)" @keydown.down.prevent="keyMove(0,.06)">
       <div class="fish-direction" :style="{transform:`scaleX(${facing})`}"><WhaleAvatar :mood="restUntil?'sleep':mood" /></div>
      </button>
     </template>
@@ -751,16 +777,25 @@ onBeforeUnmount(() => {
      <p>{{knowledgeEmptyNote}}</p>
      <div class="knowledge-empty-actions"><button class="primary-btn" @click="navigate('courses')">查看考试范围</button><button class="text-action" @click="navigate('materials')">整理资料</button></div>
     </div>
-    <ol v-else class="knowledge-list">
-     <li v-for="item in sortedKnowledge" :key="item.node_id" data-testid="knowledge-item" :data-node-id="item.node_id">
+    <template v-else>
+     <div class="recall-search">
+      <input type="search" v-model="query" @input="revealed=''" aria-label="搜索考点、资料或原文" placeholder="搜索考点、资料或原文" />
+      <span aria-live="polite">{{ matches.length }} 个考点</span>
+     </div>
+     <p v-if="!matches.length" class="knowledge-state">没有匹配的考点。<button class="knowledge-feed" @click="query=''">清空搜索</button></p>
+     <ol v-else class="knowledge-list">
+     <li v-for="item in matches" :key="item.node_id" data-testid="knowledge-item" :data-node-id="item.node_id">
       <div class="knowledge-copy">
        <b>{{item.title}}</b>
+       <button class="recall-toggle" :aria-expanded="revealed===item.node_id" @click="revealed=revealed===item.node_id?'':item.node_id">{{ revealed===item.node_id?'收起原文 ↑':'先回忆，再核对原文 ↓' }}</button>
+       <blockquote v-if="revealed===item.node_id">{{item.evidence_quote}}</blockquote>
        <span>{{item.material_filename || '材料'}} · 第 {{item.page_no}} 页</span>
        <span v-if="item.fed_today" class="fed-badge">今天喂过</span>
       </div>
       <button class="knowledge-feed" data-testid="knowledge-feed" :disabled="feedBusy||focused" @click="chooseKnowledge(item)">{{knowledgeBubble?.item.node_id===item.node_id && feedState==='chasing' ? '追赶中…' : item.fed_today ? '再喂一次' : '投喂'}}</button>
      </li>
     </ol>
+    </template>
     <section v-if="selectedKnowledge && (feedState==='chasing'||feedState==='posting')" class="feed-result feed-pending" data-testid="knowledge-result" data-state="chasing">
      <div class="feed-status"><b>{{feedState==='posting'?'小考正在吃掉它…':'去追知识泡泡…'}}</b><span>{{feedState==='posting'?'服务端确认后才会记录；不会写入掌握度。':'它就在海里，等小考游过去。'}}</span></div>
     </section>
@@ -842,7 +877,10 @@ onBeforeUnmount(() => {
 .sea-log ol{list-style:none;padding:0;font-size:14px;line-height:2.2;color:#3d596e;margin:8px 0}
 .sea-log small{font-size:12px;color:#626f84;line-height:1.6;display:block}
 .sea-learning .primary-btn{display:flex;align-items:center;justify-content:space-between;min-height:46px;width:100%}
-.sea-learning .text-action{width:100%;min-height:44px}
+.sea-learning .text-action{margin:0;width:100%;min-height:44px}
+.feed-actions .text-action,.knowledge-head .text-action{margin:0}
+.sea-learning .primary-btn,.feed-actions .primary-btn{background:transparent;color:#166678;border:0;box-shadow:none;padding-inline:0}
+.sea-learning{background:linear-gradient(125deg,#edf8f7,#f3f7ff);padding:16px;border-radius:14px}
 .ocean-error{background:#fff0e8;color:#8a402a;padding:12px;border-radius:8px}
 .ocean-error button{background:none;border:0;text-decoration:underline;color:inherit;min-height:44px;cursor:pointer}
 .ocean-biscuit{position:absolute;z-index:2;width:22px;height:22px;background:#efc684;border:3px dotted #ad7539;border-radius:50%;transform:translate(-50%,-50%)}
@@ -874,6 +912,11 @@ onBeforeUnmount(() => {
 .knowledge-empty p{margin:0;font-size:13px;line-height:1.7;color:#4e6470}
 .knowledge-empty-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .knowledge-empty-actions .text-action{border:0;background:none;color:#365fc1;min-height:46px;padding:0 6px;cursor:pointer}
+.recall-search{display:flex;align-items:center;gap:12px;margin-top:16px;border-bottom:1px solid #96bbb9;color:#426774;font-size:13px}
+.recall-search input{font:inherit;font-size:16px;color:#193e4c;background:transparent;min-width:0;flex:1;border:none;padding:12px 2px}
+.recall-toggle{align-self:flex-start;background:none;border:0;min-height:44px;color:#176675;font:inherit;font-size:13px;padding:0;cursor:pointer}
+.knowledge-copy{overflow-wrap:anywhere}
+.knowledge-copy blockquote{margin:0 0 8px;padding:9px 12px;border-left:3px solid #4c9694;background:#eff8f7;font-size:14px;line-height:1.75;color:#234751}
 .knowledge-list{list-style:none;margin:12px 0 0;padding:0;max-height:330px;overflow:auto}
 .knowledge-list li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 2px;border-top:1px solid #eef2f4}
 .knowledge-list li:first-child{border-top:0}

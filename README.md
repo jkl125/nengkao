@@ -4,6 +4,19 @@
 
 能考面向高校课程复习与自主备考，把「材料中的考点、原文依据、练习、错题、复习安排与模拟考试」串成一个闭环：导入 PDF 即可在知识地图中点选考点、回看原页，通过练习、分层提示与“我来讲一遍”检验理解，系统再依据作答证据与可用时间安排复习，并给出学习小结与下一步建议。
 
+## 复现与演示
+
+- [部署指导](docs/部署指导.txt) 和 [使用手册与演示路线](docs/使用手册与演示路线.txt)
+- [自研学习计划 Skill](codearts/skills/nengkao-study-planner/SKILL.md) 和 [两份复习计划的对照样例](docs/学习计划对照样例.md)
+- [知识地图关系示例](docs/showcase/web-point-relations.png)
+
+在项目根目录使用 Python 3 运行以下命令。第一条只使用标准库，第二条需先安装后端依赖。两条命令均无需云端密钥。
+
+```bash
+python codearts/skills/nengkao-study-planner/scripts/generate_plan.py codearts/skills/nengkao-study-planner/diagnosis.json
+python backend/demo_local.py
+```
+
 ## 核心功能
 
 - **PDF 按页导入与原页追溯**：对有文字层的 PDF 逐页提取，核验页码与原文引文，点选考点可回看原页。
@@ -87,7 +100,7 @@ docker-compose.yml / docker-compose.local.yml / docker-compose.https.yml
 ### 前端（Web）
 
 ```bash
-npm install
+npm ci
 npm run dev      # 本地开发
 npm run build    # 类型检查 + 构建
 ```
@@ -98,7 +111,7 @@ npm run build    # 类型检查 + 构建
 cd backend
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env          # 填写 MaaS 等服务端配置，切勿提交
+cp .env.example .env          # 填写 MaaS 等服务端配置，保持 DATABASE_URL 未设置可用 SQLite，切勿提交
 alembic upgrade head
 uvicorn app.main:app --reload
 ```
@@ -106,8 +119,8 @@ uvicorn app.main:app --reload
 ### 本地一键（Docker，含 PostgreSQL）
 
 ```bash
-cp deploy/.env.example deploy/.env   # 填写数据库密码与 MaaS 配置
-docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+cp .env.local.example deploy/.env   # 填写 POSTGRES_PASSWORD 与 MaaS 配置
+docker compose --env-file deploy/.env -f docker-compose.yml -f docker-compose.local.yml up -d --build
 ```
 
 ## 配置说明
@@ -130,9 +143,9 @@ docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
 
 ## 测试与验收
 
-- 后端：`cd backend && pytest`（含真实 PostgreSQL 接口检查）。
+- 后端：`cd backend && python -m pytest -q`（使用本地测试库）。
 - 前端：`npm run build`。
-- 根目录 `run_*.mjs / run_*.py` 为开发期自测与验收脚本。
+- 在项目根目录执行 `node scripts/acceptance/recall-chart-20261214.mjs` 验证页面交互，需使用 Windows 和脚本指定路径下的 Chrome。
 - 这些均为**功能验证**，不等同于模型准确率或提分效果。
 
 ## 边界与说明

@@ -13,3 +13,5 @@ storage/
 *.md
 # Exclude database files and migration backups
 *.db*
+
+demo_local.py

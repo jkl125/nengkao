@@ -63,3 +63,6 @@ run_*.mjs
 
 # HarmonyOS client source is maintained separately from server uploads
 harmony
+
+codearts/
+.venv/

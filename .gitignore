@@ -48,3 +48,15 @@ backend/storage/
 backend/.env copy.example
 docs/_workinfo_revision_preview.pdf
 .idea/
+
+*.pem
+*.key
+*.p12
+*.p7b
+*.cer
+*.har
+*.hap
+harmony/.sign/
+.venv/
+
+!.env.local.example
